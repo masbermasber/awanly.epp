@@ -1,0 +1,3274 @@
+<!DOCTYPE html>
+<html lang="id" class="home locked">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F0E15">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Awanly Entertain">
+<title>Awanly Entertain</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== 1. DESIGN SYSTEM & VARIABEL GLOBAL ===== */
+:root{
+  color-scheme:dark;
+  --bg:#0F0E15;
+  --bg-outer:#09080E;
+  --card:#191724;
+  --card-2:#211D2D;
+  --card-deep:#151320;
+  --bg-field:#12101A;
+  --nav-bg:#14121E;
+  --primary:#6C5CE7;
+  --primary-2:#5A45E6;
+  --purple-light:#A78BFA;
+  --purple-soft:rgba(108,92,231,.20);
+  --teal:#2CB5B5;
+  --green:#10B981;
+  --green-bg:rgba(16,185,129,.16);
+  --green-ink:#6EE7B7;
+  --amber:#F59E0B;
+  --amber-bg:rgba(245,158,11,.16);
+  --amber-ink:#FCD34D;
+  --red-bg:rgba(244,113,116,.16);
+  --red-ink:#FCA5A5;
+  --bub-wa-bg:rgba(16,185,129,.08);
+  --bub-wa-border:rgba(44,181,181,.32);
+  --text:#FFFFFF;
+  --text-muted:#9691A8;
+  --border:rgba(167,139,250,.16);
+  --border-strong:rgba(167,139,250,.28);
+  --border-dashed:rgba(167,139,250,.24);
+  --grad-purple:linear-gradient(135deg,#6C5CE7 0%,#5A45E6 100%);
+  --grad-active-nav:linear-gradient(135deg,rgba(108,92,231,.30) 0%,rgba(167,139,250,.14) 100%);
+  --grad-booking:linear-gradient(135deg,#6C5CE7 0%,#2CB5B5 55%,#10B981 100%);
+  --shadow-card:0 8px 24px rgba(0,0,0,.28);
+  --shadow-purple:0 10px 28px rgba(108,92,231,.28);
+  --shadow-booking:0 0 24px rgba(108,92,231,.48),0 8px 20px rgba(44,181,181,.30),0 4px 12px rgba(0,0,0,.5);
+  --r-sm:10px;
+  --r-md:14px;
+  --r-lg:16px;
+  --r-xl:20px;
+  --pad-x:clamp(14px,4.2vw,18px);
+  --max-w:480px;
+}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{
+  width:100%;
+  max-width:100%;
+  overflow-x:hidden;
+  scroll-padding-top:env(safe-area-inset-top,0px);
+  background:var(--bg);
+}
+body{
+  margin:0;
+  width:100%;
+  max-width:100%;
+  min-height:100vh;
+  min-height:100dvh;
+  overflow-x:hidden;
+  background:var(--bg);
+  color:var(--text);
+  font:14.5px/1.45 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible{outline:2px solid var(--purple-light);outline-offset:2px}
+input:focus-visible{outline:none;border-color:var(--purple-light);box-shadow:0 0 0 2px rgba(167,139,250,.24)}
+[hidden]{display:none!important}
+
+/* Bingkai lembut saat dibuka di tablet / desktop */
+@media(min-width:520px){
+  html{background:var(--bg-outer)}
+  body{
+    max-width:var(--max-w);
+    margin:0 auto;
+    border-left:1px solid var(--border);
+    border-right:1px solid var(--border);
+    box-shadow:0 0 50px rgba(0,0,0,.55);
+  }
+}
+
+/* ===== 2. HEADER & KERANGKA APLIKASI ===== */
+.app-header{
+  position:sticky;
+  top:0;
+  z-index:12;
+  width:100%;
+  max-width:var(--max-w);
+  margin:0 auto;
+  min-height:60px;
+  padding:calc(10px + env(safe-area-inset-top,0px)) max(var(--pad-x),env(safe-area-inset-right,0px)) 10px max(var(--pad-x),env(safe-area-inset-left,0px));
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  background:var(--bg);
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+}
+.brand-logo{
+  width:clamp(30px,8.2vw,34px);
+  height:clamp(30px,8.2vw,34px);
+  border-radius:var(--r-sm);
+  background:var(--grad-purple);
+  display:grid;
+  place-items:center;
+  flex:none;
+  box-shadow:0 4px 14px rgba(108,92,231,.35);
+}
+.brand-logo svg{width:64%;height:64%;fill:#fff}
+.brand-title{
+  margin:0;
+  font-size:clamp(16px,4.8vw,20px);
+  font-weight:800;
+  letter-spacing:-.35px;
+  line-height:1.15;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.hdr-right{display:flex;align-items:center;flex:none;min-width:0}
+.hdr-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  min-height:36px;
+  padding:0 clamp(10px,3vw,13px);
+  border-radius:11px;
+  background:var(--card);
+  border:1px solid var(--border);
+  color:var(--text);
+  font-size:clamp(11.5px,3.1vw,12.5px);
+  font-weight:700;
+  white-space:nowrap;
+  transition:border-color .16s,background .16s;
+}
+.hdr-pill svg{
+  width:15px;
+  height:15px;
+  flex:none;
+  fill:none;
+  stroke:var(--purple-light);
+  stroke-width:2.2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+button.hdr-pill:active{background:var(--card-2)}
+.hdr-pill.sync,.hdr-pill.load{border-color:rgba(245,158,11,.45)}
+.hdr-pill.sync svg,.hdr-pill.load svg{stroke:var(--amber-ink)}
+.hdr-pill.err{border-color:rgba(244,113,116,.55);color:var(--red-ink)}
+.hdr-pill.err svg{stroke:var(--red-ink)}
+
+/* Compact date stepper in Pendapatan header: < [cal] 28 Des 2026 > */
+.hdr-date-nav{
+  display:inline-flex;
+  align-items:center;
+  gap:2px;
+  min-height:36px;
+  padding:0 4px;
+  border-radius:11px;
+  background:var(--card);
+  border:1px solid var(--border);
+}
+.hdr-arrow{
+  width:28px;
+  height:32px;
+  display:grid;
+  place-items:center;
+  border-radius:8px;
+  color:var(--purple-light);
+  flex:none;
+  transition:background .15s,opacity .15s;
+}
+.hdr-arrow svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.hdr-arrow:active:not(:disabled){background:var(--card-2)}
+.hdr-arrow:disabled{opacity:.3;cursor:not-allowed}
+.hdr-date-btn{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  height:32px;
+  padding:0 4px;
+  font-size:clamp(11px,3vw,12.5px);
+  font-weight:700;
+  color:var(--text);
+  white-space:nowrap;
+  cursor:pointer;
+}
+.hdr-date-btn svg{width:14px;height:14px;flex:none;fill:none;stroke:var(--purple-light);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hdr-date-btn input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0;cursor:pointer}
+
+.bk{
+  display:none;
+  align-items:center;
+  justify-content:center;
+  width:36px;
+  height:36px;
+  flex:none;
+  border-radius:var(--r-sm);
+  background:var(--card);
+  border:1px solid var(--border);
+  color:var(--text-muted);
+  transition:background .15s,color .15s,border-color .15s;
+}
+.bk:active{background:var(--card-2);color:var(--text)}
+.bk svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+
+.app{
+  width:100%;
+  max-width:var(--max-w);
+  margin:0 auto;
+  padding:6px max(var(--pad-x),env(safe-area-inset-right,0px)) calc(96px + env(safe-area-inset-bottom,0px)) max(var(--pad-x),env(safe-area-inset-left,0px));
+}
+.pg{display:none;min-width:0}
+.pg.on{display:block;animation:pgFade .16s ease-out}
+@keyframes pgFade{from{opacity:0}to{opacity:1}}
+
+/* Mode form (Booking / Konfirmasi / Edit): tampilkan tombol kembali & date pill */
+.flow .brand-logo,.flow .bottom-navigation{display:none}
+.flow .bk{display:grid}
+.flow .app{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+.flow #p-booking.on,.flow #p-selesai.on{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+.form-footer{
+  position:fixed;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:100%;
+  max-width:var(--max-w);
+  z-index:20;
+  background:var(--bg);
+  border-top:1px solid var(--border);
+  padding:10px max(var(--pad-x),env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(var(--pad-x),env(safe-area-inset-left,0px));
+}
+.form-sub{margin:0 0 12px;color:var(--text-muted);font-size:12.5px}
+
+/* ===== 3. LAYOUT FULLSCREEN TETAP (Beranda, Pelanggan, Pendapatan) ===== */
+html.locked,html.locked body{height:100%;height:100vh;height:100dvh;overflow:hidden}
+html.locked body{display:flex;flex-direction:column}
+html.locked .app-header,html.locked .app,html.locked .bottom-navigation{width:100%;flex:none}
+html.locked .app{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding-bottom:0}
+html.locked .bottom-navigation{position:relative;top:auto;right:auto;bottom:auto;left:auto;z-index:20;transform:none;margin:0 auto}
+html.locked #p-home.on,html.locked #p-cust.on,html.locked #p-hist.on{display:flex;flex-direction:column;flex:1;min-height:0}
+html.locked #p-home .summary-card,html.locked #p-home .sec-head{flex:none}
+html.locked #p-cust .search-bar,html.locked #p-cust .sec-head{flex:none}
+html.locked #p-hist .revenue-card,html.locked #p-hist .sec-head{flex:none}
+html.locked #recent,html.locked #cl,html.locked #hl{
+  flex:1;
+  min-height:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+  padding-bottom:26px;
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+}
+html.locked #recent>*,html.locked #cl>*,html.locked #hl>*{flex:none}
+html.locked #recent>.empty-state-card,
+html.locked #cl>.empty-state-card,
+html.locked #hl>.empty-state-card{flex:1 1 auto}
+html.locked #recent::-webkit-scrollbar,
+html.locked #cl::-webkit-scrollbar,
+html.locked #hl::-webkit-scrollbar{display:none;width:0;height:0}
+
+/* Layar sangat pendek (keyboard terbuka / landscape HP): lepas kunci agar tetap bisa scroll */
+@media(max-height:520px){
+  html.locked,html.locked body{height:auto;overflow:visible}
+  html.locked body{display:block}
+  html.locked .app{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+  html.locked .bottom-navigation{position:fixed;bottom:0;left:50%;transform:translateX(-50%)}
+  html.locked #recent,html.locked #cl,html.locked #hl{overflow-y:visible;padding-bottom:10px}
+}
+
+/* ===== 4. KOMPONEN REUSABLE ===== */
+.app-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--r-lg);
+  padding:14px 15px;
+  box-shadow:var(--shadow-card);
+}
+
+/* Two-tone Summary Card (Beranda) */
+.summary-card{
+  border-radius:var(--r-xl);
+  overflow:hidden;
+  border:1px solid var(--border);
+  background:var(--card-deep);
+  box-shadow:var(--shadow-purple);
+  margin-bottom:16px;
+}
+.summary-card-top{
+  background:var(--grad-purple);
+  border-radius:var(--r-xl);
+  padding:clamp(14px,4vw,18px) clamp(15px,4.2vw,18px) clamp(14px,3.8vw,17px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.summary-top-main{min-width:0}
+.summary-card-top small{
+  display:block;
+  font-size:clamp(11.5px,3.2vw,12.5px);
+  font-weight:500;
+  color:rgba(255,255,255,.86);
+}
+.summary-card-top strong{
+  display:block;
+  margin-top:2px;
+  font-size:clamp(24px,7.2vw,30px);
+  font-weight:800;
+  letter-spacing:-.6px;
+  line-height:1.15;
+  color:#fff;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.summary-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:5px 11px;
+  border-radius:99px;
+  background:rgba(255,255,255,.20);
+  color:#fff;
+  font-size:clamp(11px,3vw,12px);
+  font-weight:700;
+  white-space:nowrap;
+  flex:none;
+}
+.summary-pill .dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.92)}
+.summary-card-bottom{
+  background:var(--card-deep);
+  padding:clamp(11px,3.2vw,14px) clamp(13px,3.8vw,18px);
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(8px,2.8vw,14px);
+}
+.stat-mini{display:flex;align-items:center;gap:clamp(8px,2.6vw,11px);min-width:0}
+.stat-mini-icon{
+  width:clamp(34px,9.2vw,38px);
+  height:clamp(34px,9.2vw,38px);
+  border-radius:11px;
+  background:var(--card-2);
+  border:1px solid var(--border);
+  color:var(--purple-light);
+  display:grid;
+  place-items:center;
+  flex:none;
+}
+.stat-mini-icon svg{width:50%;height:50%;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.stat-mini-tx{
+  display:flex;
+  align-items:baseline;
+  gap:clamp(5px,1.8vw,7px);
+  min-width:0;
+}
+.stat-mini-tx strong{
+  font-size:clamp(17px,5vw,20px);
+  font-weight:800;
+  line-height:1.1;
+  color:var(--text);
+  font-variant-numeric:tabular-nums;
+  flex:none;
+}
+.stat-mini-tx small{
+  font-size:clamp(12px,3.4vw,13.5px);
+  font-weight:500;
+  color:var(--text-muted);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+/* Unified Purple Revenue Card (Pendapatan) */
+.revenue-card{
+  background:var(--grad-purple);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:var(--r-xl);
+  padding:clamp(14px,4vw,17px) clamp(15px,4.2vw,18px) clamp(13px,3.6vw,16px);
+  box-shadow:var(--shadow-purple);
+  margin-bottom:15px;
+  color:#fff;
+}
+.rev-top{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px;
+}
+.rev-top small{display:block;font-size:clamp(11.5px,3.2vw,12.5px);color:rgba(255,255,255,.86);font-weight:500}
+.rev-top strong{
+  display:block;
+  margin-top:2px;
+  font-size:clamp(24px,7.2vw,30px);
+  font-weight:800;
+  letter-spacing:-.6px;
+  line-height:1.15;
+  font-variant-numeric:tabular-nums;
+}
+.rev-divider{
+  height:1px;
+  background:rgba(255,255,255,.18);
+  margin:12px 0 11px;
+}
+.rev-breakdown{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+}
+.rev-col{min-width:0}
+.rev-col small{
+  display:block;
+  font-size:clamp(10.5px,2.9vw,11.5px);
+  font-weight:500;
+  color:rgba(255,255,255,.78);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.rev-col strong{
+  display:block;
+  margin-top:2px;
+  font-size:clamp(12px,3.5vw,15px);
+  font-weight:800;
+  letter-spacing:-.3px;
+  color:#fff;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.rev-col strong.neg{color:#FFD0D0}
+
+/* Purple Hero Card (Data) */
+.data-hero-card{
+  background:var(--grad-purple);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:var(--r-xl);
+  padding:clamp(16px,4.4vw,20px) clamp(15px,4.2vw,18px);
+  box-shadow:var(--shadow-purple);
+  margin-bottom:18px;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.data-hero-tx{min-width:0}
+.data-hero-tx small{display:block;font-size:12px;font-weight:500;color:rgba(255,255,255,.84)}
+.data-hero-tx h2{
+  margin:3px 0 4px;
+  font-size:clamp(16px,4.7vw,19px);
+  font-weight:800;
+  letter-spacing:-.3px;
+  line-height:1.22;
+}
+.data-hero-tx p{margin:0;font-size:clamp(11.5px,3.1vw,12.5px);color:rgba(255,255,255,.82)}
+
+.data-action-card{margin-bottom:12px;padding:15px}
+.data-action-head{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+.data-action-icon{
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  background:var(--card-2);
+  border:1px solid var(--border);
+  color:var(--purple-light);
+  display:grid;
+  place-items:center;
+  flex:none;
+}
+.data-action-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.data-action-tx{min-width:0}
+.data-action-tx h3{margin:0;font-size:15px;font-weight:700;color:var(--text)}
+.data-action-tx p{margin:2px 0 0;font-size:12.5px;color:var(--text-muted);line-height:1.35}
+.data-note{margin:10px 0 0;font-size:12px;color:var(--text-muted);line-height:1.45}
+
+/* Section header & filter row */
+.sec-head{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin:0 0 11px;
+  min-height:30px;
+}
+.sec-title{
+  margin:0;
+  font-size:clamp(15px,4.2vw,16.5px);
+  font-weight:800;
+  letter-spacing:-.2px;
+  color:var(--text);
+  white-space:nowrap;
+}
+/* Filter dropdown reusable (Pelanggan & Pendapatan) */
+.tx-flt-wrap{position:relative}
+.tx-flt-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-height:30px;
+  padding:0 11px;
+  border-radius:99px;
+  background:var(--card);
+  border:1px solid var(--border);
+  color:var(--text-muted);
+  font-size:12px;
+  font-weight:700;
+  white-space:nowrap;
+  transition:border-color .15s,color .15s,background .15s;
+}
+.tx-flt-btn.active{
+  border-color:var(--purple-light);
+  color:var(--purple-light);
+  background:var(--card-2);
+}
+.tx-flt-btn svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tx-flt-menu{
+  position:absolute;
+  top:calc(100% + 6px);
+  right:0;
+  z-index:18;
+  min-width:140px;
+  padding:5px;
+  border-radius:14px;
+  background:var(--card-2);
+  border:1px solid var(--border-strong);
+  box-shadow:0 12px 28px rgba(0,0,0,.48);
+  display:grid;
+  gap:3px;
+}
+.tx-flt-sep{height:1px;background:var(--border);margin:2px 6px}
+.tx-flt-opt{
+  width:100%;
+  min-height:36px;
+  padding:0 12px;
+  border-radius:9px;
+  text-align:left;
+  font-size:13px;
+  font-weight:600;
+  color:var(--text-muted);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.tx-flt-opt:active{background:rgba(167,139,250,.12)}
+.tx-flt-opt.on{background:var(--grad-purple);color:#fff}
+
+/* Search Bar (Pelanggan) */
+.search-bar{
+  position:relative;
+  margin:2px 0 14px;
+}
+.search-bar svg{
+  position:absolute;
+  left:14px;
+  top:50%;
+  transform:translateY(-50%);
+  width:17px;
+  height:17px;
+  fill:none;
+  stroke:var(--text-muted);
+  stroke-width:2.2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  pointer-events:none;
+}
+.search-bar input{
+  height:45px;
+  padding-left:42px;
+  border-radius:var(--r-md);
+  background:var(--card);
+  border:1px solid var(--border);
+  font-size:14.5px;
+}
+
+/* Reusable Empty State Card (Beranda, Pelanggan, Pendapatan) */
+.empty-state-card{
+  min-height:250px;
+  padding:32px 22px;
+  border-radius:var(--r-xl);
+  background:var(--card-deep);
+  border:1.5px dashed var(--border-dashed);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  gap:10px;
+}
+.empty-state-icon{
+  width:56px;
+  height:56px;
+  border-radius:16px;
+  background:var(--card-2);
+  border:1px solid var(--border);
+  color:var(--purple-light);
+  display:grid;
+  place-items:center;
+  margin-bottom:4px;
+}
+.empty-state-icon svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.empty-state-card h3{margin:0;font-size:16px;font-weight:800;color:var(--text);letter-spacing:-.2px}
+.empty-state-card p{margin:0;max-width:260px;font-size:12.5px;line-height:1.5;color:var(--text-muted)}
+
+/* Item Lists: Booking, Pelanggan, Transaksi */
+.list{display:flex;flex-direction:column;gap:9px}
+.booking-item,.customer-item,.transaction-item{
+  width:100%;
+  text-align:left;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--r-lg);
+  padding:clamp(10px,2.9vw,12px) clamp(12px,3.4vw,14px);
+  color:var(--text);
+  min-width:0;
+  transition:background .15s,border-color .15s;
+}
+button.booking-item:active,button.customer-item:active,button.transaction-item:active{background:var(--card-2)}
+
+.num-badge,.avatar{
+  width:clamp(36px,10vw,40px);
+  height:clamp(36px,10vw,40px);
+  background:var(--card-2);
+  border:1px solid var(--border);
+  color:var(--purple-light);
+  display:grid;
+  place-items:center;
+  font-style:normal;
+  font-weight:700;
+  flex:none;
+}
+.num-badge{border-radius:11px;font-size:14px}
+.avatar{border-radius:50%;font-size:15px}
+
+/* Booking Item Grid */
+.booking-item{
+  display:grid;
+  grid-template-columns:clamp(36px,10vw,40px) minmax(0,1fr) auto;
+  column-gap:12px;
+  row-gap:4px;
+  align-items:center;
+}
+.booking-item .num-badge{grid-column:1;grid-row:1/span 2}
+.booking-item .bk-name{
+  grid-column:2;
+  grid-row:1;
+  min-width:0;
+  font-size:15px;
+  font-weight:700;
+  text-transform:capitalize;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.booking-item .bk-tp{
+  grid-column:3;
+  grid-row:1;
+  justify-self:end;
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--purple-light);
+  white-space:nowrap;
+}
+.booking-item .bk-tm{
+  grid-column:2;
+  grid-row:2;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:12px;
+  color:var(--text-muted);
+  white-space:nowrap;
+}
+.booking-item .bk-st{grid-column:3;grid-row:2;justify-self:end}
+.booking-item .bk-tp svg,.booking-item .bk-tm svg{
+  width:13px;
+  height:13px;
+  flex:none;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2.3;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+/* Customer & Transaction Item Flex */
+.customer-item,.transaction-item{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-height:60px;
+}
+.item-tx{flex:1;min-width:0;display:block}
+.item-tx b{
+  display:block;
+  font-size:14.5px;
+  font-weight:700;
+  text-transform:capitalize;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.item-tx small{
+  display:block;
+  margin-top:2px;
+  font-size:12px;
+  color:var(--text-muted);
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.tx-amt{
+  flex:none;
+  font-size:clamp(13.5px,3.8vw,14.5px);
+  font-weight:800;
+  color:var(--text);
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+
+/* Status Chips */
+.ch{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  min-height:24px;
+  padding:4px 11px;
+  border-radius:99px;
+  font-size:11.5px;
+  font-weight:700;
+  line-height:1;
+  white-space:nowrap;
+  flex:none;
+}
+.ch svg{width:12px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.ch svg.fi{fill:currentColor;stroke-width:1.4}
+.otw,.nw,.mc{background:var(--amber-bg);color:var(--amber-ink)}
+.dtg,.lm,.wa{background:var(--green-bg);color:var(--green-ink)}
+.tgg{background:var(--red-bg);color:var(--red-ink)}
+.sl{background:var(--card-2);color:var(--text-muted);border:1px solid var(--border);min-width:78px}
+
+/* Buttons */
+.cta{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  width:100%;
+  min-height:48px;
+  padding:0 14px;
+  border-radius:var(--r-md);
+  background:var(--grad-purple);
+  color:#fff;
+  font-weight:700;
+  font-size:14px;
+  white-space:nowrap;
+  box-shadow:0 6px 16px rgba(108,92,231,.28);
+  text-decoration:none;
+  transition:transform .14s,opacity .14s;
+}
+.cta.ghost{
+  background:var(--card-2);
+  color:var(--text);
+  border:1px solid var(--border-strong);
+  box-shadow:none;
+}
+.cta.ghost.arm{background:var(--red-bg);color:var(--red-ink);border-color:rgba(244,113,116,.5)}
+.cta.cta-send{
+  background:var(--grad-booking);
+  box-shadow:0 8px 22px rgba(108,92,231,.32),0 4px 14px rgba(44,181,181,.22);
+  font-size:14.5px;
+  font-weight:800;
+}
+.cta.cta-send:disabled{
+  background:var(--card-2);
+  color:var(--text-muted);
+  border:1px solid var(--border);
+  opacity:.7;
+  box-shadow:none;
+}
+.cta svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.cta:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
+.cta:active:not(:disabled){transform:scale(.98)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:10px}
+.two.eq{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* ===== 5. FORM, CHIPS, PRATINJAU WA ===== */
+.form-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--r-lg);
+  padding:13px 14px;
+  margin-bottom:11px;
+  box-shadow:var(--shadow-card);
+}
+.form-card .f:last-child{margin-bottom:0}
+.hint{display:block;color:var(--text-muted);font-size:11.5px;margin-top:6px}
+.f{margin-bottom:13px}
+.f>label{display:block;font-size:12.5px;font-weight:700;margin-bottom:7px;color:var(--text)}
+input{
+  width:100%;
+  height:46px;
+  border:1px solid var(--border);
+  background:var(--bg-field);
+  border-radius:12px;
+  padding:0 13px;
+  font-size:15px;
+  outline:0;
+  color-scheme:dark;
+}
+input:focus{border-color:var(--purple-light)}
+input::placeholder{color:var(--text-muted);opacity:.72}
+
+.inner-customer{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:10px 12px;
+  border-radius:12px;
+  background:var(--bg-field);
+  border:1px solid var(--border);
+  min-width:0;
+}
+
+.seg{display:grid;gap:8px}
+.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.seg button{
+  min-height:44px;
+  border:1px solid var(--border);
+  background:var(--bg-field);
+  border-radius:12px;
+  font-weight:700;
+  font-size:clamp(11.5px,3.2vw,13px);
+  line-height:1.2;
+  color:var(--text-muted);
+  padding:6px 6px;
+  transition:border-color .15s,background .15s,color .15s,box-shadow .15s;
+}
+.seg button.on{
+  background:var(--grad-purple);
+  border-color:transparent;
+  color:#fff;
+  box-shadow:0 4px 12px rgba(108,92,231,.30);
+}
+
+/* Segmented Bar Menyatu (Jenis Pelanggan: Baru | Lama) */
+.seg.seg-join{
+  gap:0;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--bg-field);
+  overflow:hidden;
+}
+.seg.seg-join button{
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+.seg.seg-join button+button{border-left:1px solid var(--border)}
+.seg.seg-join button.on{
+  background:var(--grad-purple);
+  color:#fff;
+}
+
+/* Status Chips dengan Dot Berwarna (OTW / Sudah Datang / Menunggu) */
+.seg.seg-dot button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-height:40px;
+  border-radius:11px;
+  white-space:nowrap;
+}
+.seg.seg-dot button::before{
+  content:"";
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:currentColor;
+  flex:none;
+}
+.seg.seg-dot .ky{color:var(--amber-ink)}
+.seg.seg-dot .ky.on{background:var(--amber-bg);border-color:var(--amber);color:var(--amber-ink);box-shadow:none}
+.seg.seg-dot .kg{color:var(--green-ink)}
+.seg.seg-dot .kg.on{background:var(--green-bg);border-color:var(--green);color:var(--green-ink);box-shadow:none}
+.seg.seg-dot .kr{color:var(--red-ink)}
+.seg.seg-dot .kr.on{background:var(--red-bg);border-color:#F47174;color:var(--red-ink);box-shadow:none}
+
+/* Therapist Picker Cards (avatar inisial bersih seragam) */
+.tp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.tp-grid .tp-card{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:10px;
+  min-width:0;
+  min-height:48px;
+  padding:7px 11px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:var(--bg-field);
+  color:var(--text);
+  box-shadow:none;
+  transition:border-color .15s,background .15s,box-shadow .15s;
+}
+.tp-grid .tp-card:active{transform:scale(.97)}
+.tp-grid .tp-card.on{
+  border-color:var(--purple-light);
+  background:var(--purple-soft);
+  color:#fff;
+  box-shadow:0 0 0 1px rgba(167,139,250,.28);
+}
+.tp-av{
+  position:relative;
+  flex:none;
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  background:var(--card-2);
+  border:1px solid var(--border);
+  color:var(--purple-light);
+  display:grid;
+  place-items:center;
+  font-size:13px;
+  font-weight:800;
+}
+.tp-card.on .tp-av{background:var(--primary);border-color:transparent;color:#fff}
+.tp-ck{
+  position:absolute;
+  right:-3px;
+  bottom:-2px;
+  width:15px;
+  height:15px;
+  border-radius:50%;
+  background:var(--green);
+  border:1.5px solid var(--card);
+  color:#fff;
+  display:grid;
+  place-items:center;
+  opacity:0;
+  transform:scale(.7);
+  transition:opacity .15s,transform .15s;
+}
+.tp-ck svg{width:9px;height:9px;fill:none;stroke:currentColor;stroke-width:3.8;stroke-linecap:round;stroke-linejoin:round}
+.tp-card.on .tp-ck{opacity:1;transform:scale(1)}
+.tp-nm{font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Info Tag Input */
+.chip-inp{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:7px;
+  min-height:46px;
+  padding:7px 10px;
+  border:1px solid var(--border);
+  background:var(--bg-field);
+  border-radius:12px;
+  cursor:text;
+}
+.chip-inp:focus-within{border-color:var(--purple-light);box-shadow:0 0 0 2px rgba(167,139,250,.22)}
+.chip-list{display:contents}
+.tag-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-height:28px;
+  padding:2px 6px 2px 10px;
+  border-radius:99px;
+  background:var(--card-2);
+  border:1px solid var(--border-strong);
+  color:#F0ECFF;
+  font-size:12px;
+  font-weight:700;
+  max-width:100%;
+}
+.tag-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag-x{
+  flex:none;
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  background:rgba(167,139,250,.22);
+  color:#fff;
+  display:grid;
+  place-items:center;
+  font-size:10px;
+}
+.chip-inp input{
+  flex:1 1 88px;
+  width:auto;
+  min-width:60px;
+  height:28px;
+  padding:0 3px;
+  border:0;
+  background:transparent;
+  box-shadow:none;
+  font-size:15px;
+}
+.chip-inp input:focus-visible{box-shadow:none}
+.qc{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.qc:empty{display:none}
+.qc button{
+  min-height:31px;
+  padding:0 11px;
+  border-radius:99px;
+  border:1px solid var(--border);
+  background:var(--bg-field);
+  color:var(--text-muted);
+  font-weight:600;
+  font-size:11.5px;
+  transition:border-color .15s,color .15s,background .15s;
+}
+.qc button:active{border-color:var(--purple-light);color:var(--purple-light);background:var(--card-2)}
+.rq{color:var(--red-ink);margin-left:3px}
+
+.yd{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-height:48px;
+  padding:10px 13px;
+  margin-bottom:12px;
+  background:rgba(245,158,11,.10);
+  border:1.5px dashed rgba(245,158,11,.55);
+  border-radius:13px;
+  color:var(--amber-ink);
+  font-weight:700;
+  font-size:13px;
+  cursor:pointer;
+}
+.yd input{position:absolute;opacity:0;width:1px;height:1px;border:0;padding:0}
+.bx{width:20px;height:20px;flex:none;border-radius:6px;border:1.5px solid var(--border-strong);background:var(--bg-field);display:grid;place-items:center}
+.bx svg{width:13px;height:13px;fill:none;stroke:#1D160A;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.yd input:checked+.bx{background:var(--amber-ink);border-color:var(--amber-ink)}
+.yd input:checked+.bx svg{opacity:1}
+.wn{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+
+.amt{position:relative}
+.amt input{padding-right:56px;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+.amt span{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-weight:700;font-size:15px}
+
+.pv-row{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:7px;
+  margin:6px 0 14px;
+}
+.pv-row small{
+  align-self:flex-start;
+  font-size:12px;
+  color:var(--text-muted);
+  font-weight:600;
+}
+.bub{
+  align-self:flex-end;
+  background:var(--bub-wa-bg);
+  border:1px solid var(--bub-wa-border);
+  border-radius:14px 14px 4px 14px;
+  padding:10px 14px;
+  white-space:pre-wrap;
+  font-size:13.5px;
+  line-height:1.5;
+  width:fit-content;
+  max-width:100%;
+  color:#E7FBF4;
+  word-break:break-word;
+}
+
+/* ===== 6. BOTTOM NAVIGATION, TOAST, & DETAIL SHEET ===== */
+.bottom-navigation{
+  position:fixed;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:100%;
+  max-width:var(--max-w);
+  z-index:20;
+  background:var(--nav-bg);
+  border-top:1px solid var(--border);
+  border-radius:22px 22px 0 0;
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  align-items:end;
+  padding:6px max(4px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px));
+  overflow:visible;
+}
+.bottom-navigation button{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-end;
+  gap:3px;
+  min-width:0;
+  min-height:52px;
+  font-size:clamp(9.5px,2.7vw,11px);
+  font-weight:700;
+  color:var(--text-muted);
+  padding:4px 2px 2px;
+  white-space:nowrap;
+  transition:color .16s;
+}
+.bottom-navigation i{
+  display:grid;
+  place-items:center;
+  width:min(52px,88%);
+  height:30px;
+  border-radius:99px;
+  transition:background .16s;
+}
+.bottom-navigation svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.bottom-navigation button.on{color:var(--purple-light)}
+.bottom-navigation button.on i{background:var(--grad-active-nav)}
+
+.bottom-navigation .booking-button{
+  position:relative;
+  color:#fff;
+  padding-top:0;
+  gap:4px;
+}
+.bottom-navigation .booking-button i{
+  width:clamp(50px,14.5vw,58px);
+  height:clamp(50px,14.5vw,58px);
+  margin-top:clamp(-28px,-7.8vw,-22px);
+  border-radius:50%;
+  background:var(--grad-booking);
+  color:#fff;
+  border:3.5px solid var(--bg);
+  box-shadow:var(--shadow-booking);
+  transition:transform .16s,box-shadow .16s;
+}
+.bottom-navigation .booking-button svg{width:46%;height:46%;stroke:#fff;stroke-width:2.5}
+.bottom-navigation .booking-button:hover i{transform:translateY(-1px)}
+.bottom-navigation .booking-button:active i{transform:scale(.94)}
+
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:calc(94px + env(safe-area-inset-bottom,0px));
+  transform:translate(-50%,8px);
+  background:#FFFFFF;
+  color:#0F0E15;
+  padding:11px 16px;
+  border-radius:12px;
+  font-size:13px;
+  font-weight:700;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s,transform .2s;
+  z-index:40;
+  width:max-content;
+  max-width:calc(100% - 28px);
+  text-align:center;
+  box-shadow:0 10px 28px rgba(0,0,0,.45);
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast a{color:var(--primary);margin-left:8px;text-decoration:underline;font-weight:800;white-space:nowrap}
+html.home .toast{bottom:calc(108px + env(safe-area-inset-bottom,0px))}
+body.flow .toast{top:calc(68px + env(safe-area-inset-top,0px));bottom:auto;transform:translate(-50%,-8px)}
+body.flow .toast.on{transform:translate(-50%,0)}
+
+.ov{position:fixed;inset:0;z-index:50;background:rgba(6,5,12,.68);display:flex;align-items:flex-end;justify-content:center}
+.sheet{
+  background:var(--bg);
+  border-top:1px solid var(--border);
+  width:100%;
+  max-width:var(--max-w);
+  max-height:85vh;
+  max-height:85dvh;
+  overflow:auto;
+  border-radius:24px 24px 0 0;
+  padding:10px max(var(--pad-x),env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(var(--pad-x),env(safe-area-inset-left,0px));
+}
+.sheet-handle{
+  width:40px;
+  height:4px;
+  border-radius:99px;
+  background:rgba(150,145,168,.38);
+  margin:0 auto 14px;
+}
+.shh{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:16px;
+}
+.shh-main{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  min-width:0;
+  flex:1;
+}
+.shh-tx{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.shh h2{
+  font-size:20px;
+  font-weight:800;
+  line-height:1.15;
+  margin:0;
+  max-width:100%;
+  text-transform:capitalize;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.shh.shh-done{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  column-gap:clamp(8px,2.8vw,11px);
+  align-items:center;
+  margin-bottom:16px;
+}
+.shh.shh-done .num-badge{grid-column:1;align-self:center}
+.shh.shh-done h2{
+  grid-column:2;
+  align-self:center;
+  font-size:clamp(17px,5vw,20px);
+  min-width:0;
+}
+.shh.shh-done .sh-hdr-btns{
+  grid-column:3;
+  justify-self:end;
+  align-self:center;
+}
+.sh-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,2.8vw,10px);margin-bottom:14px}
+.sh-tile{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:clamp(10px,3vw,12px) clamp(11px,3.2vw,13px);
+  min-width:0;
+}
+.sh-tile.with-icon{display:flex;align-items:flex-start;gap:clamp(9px,2.6vw,11px)}
+.sh-tile-icon{
+  width:clamp(34px,9.5vw,38px);
+  height:clamp(34px,9.5vw,38px);
+  border-radius:11px;
+  background:var(--card-2);
+  border:1px solid var(--border);
+  color:var(--purple-light);
+  display:grid;
+  place-items:center;
+  flex:none;
+}
+.sh-tile-icon svg{width:50%;height:50%;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.sh-tile-tx{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.sh-tile small{display:block;font-size:clamp(11px,3vw,11.5px);font-weight:500;line-height:1.2;color:var(--text-muted);margin:0}
+.sh-tile strong{display:block;margin:0;font-size:clamp(15px,4.4vw,19px);font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;max-width:100%}
+.sh-tile span{display:block;margin:0;font-size:clamp(11.5px,3.1vw,12px);line-height:1.25;color:var(--purple-light);font-weight:600}
+.sh-hdr-btns{
+  display:flex;
+  align-items:center;
+  gap:clamp(6px,2vw,8px);
+  flex:none;
+}
+.sh-edit-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:clamp(4px,1.4vw,6px);
+  min-height:clamp(34px,9vw,36px);
+  padding:0 clamp(10px,3vw,14px);
+  border-radius:99px;
+  background:var(--grad-purple);
+  color:#fff;
+  font-size:clamp(12px,3.2vw,13px);
+  font-weight:700;
+  white-space:nowrap;
+  box-shadow:0 4px 14px rgba(108,92,231,.35);
+  transition:transform .14s;
+}
+.sh-edit-pill svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.sh-edit-pill:active{transform:scale(.96)}
+.x{
+  width:clamp(34px,9vw,36px);
+  height:clamp(34px,9vw,36px);
+  border-radius:50%;
+  background:var(--card-2);
+  color:var(--text-muted);
+  border:1px solid var(--border);
+  font-size:15px;
+  display:grid;
+  place-items:center;
+  flex:none;
+  transition:background .15s;
+}
+.x:active{background:var(--purple-soft)}
+@media(max-width:340px){
+  .sh-tiles{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<!-- Header satu baris dinamis sesuai halaman aktif -->
+<header class="app-header">
+  <div class="brand">
+    <i class="brand-logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.5 19a4.5 4.5 0 0 1-.9-8.9 6 6 0 0 1 11.3 1.3A3.8 3.8 0 0 1 17.5 19z"/></svg></i>
+    <button type="button" class="bk" id="bk" aria-label="Kembali"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h1 class="brand-title" id="hdr-title">Awanly Entertain</h1>
+  </div>
+  <div class="hdr-right">
+    <!-- Pill Tanggal (Beranda & Data) -->
+    <button type="button" class="hdr-pill" id="st" aria-live="polite" title="Ketuk untuk Muat Ulang">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
+      <span id="st-txt"></span>
+    </button>
+    <!-- Pill Jumlah Pelanggan (Pelanggan) -->
+    <span class="hdr-pill" id="hdr-cust-badge" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.7.8 2.7 2.4 3 5.2"/></svg>
+      <span id="cc">0 Pelanggan</span>
+    </span>
+    <!-- Navigasi Tanggal Ringkas (Pendapatan) -->
+    <div class="hdr-date-nav" id="hdr-date-nav" hidden>
+      <button type="button" class="hdr-arrow" id="dprev" aria-label="Hari Sebelumnya"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <label class="hdr-date-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
+        <span id="dlab"></span>
+        <input type="date" id="pd" aria-label="Pilih Tanggal">
+      </label>
+      <button type="button" class="hdr-arrow" id="dnext" aria-label="Hari Berikutnya"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main class="app">
+  <!-- ===== HALAMAN BERANDA ===== -->
+  <section class="pg on" id="p-home">
+    <div class="summary-card">
+      <div class="summary-card-top">
+        <div class="summary-top-main">
+          <small>Total Pendapatan Hari Ini</small>
+          <strong id="rev">Rp 0</strong>
+        </div>
+        <span class="summary-pill"><i class="dot" aria-hidden="true"></i><span id="revs">0 Terapis</span></span>
+      </div>
+      <div class="summary-card-bottom">
+        <div class="stat-mini">
+          <i class="stat-mini-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></i>
+          <div class="stat-mini-tx">
+            <strong id="nb">0</strong>
+            <small>Booking</small>
+          </div>
+        </div>
+        <div class="stat-mini">
+          <i class="stat-mini-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg></i>
+          <div class="stat-mini-tx">
+            <strong id="ns">0</strong>
+            <small>Selesai</small>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sec-head">
+      <h2 class="sec-title">Daftar Booking</h2>
+    </div>
+    <div id="recent"></div>
+  </section>
+
+  <!-- ===== HALAMAN FORM BOOKING ===== -->
+  <section class="pg" id="p-booking">
+    <p class="form-sub">Isi data pelanggan, pesan dibuat otomatis ke WhatsApp</p>
+    <div class="form-card">
+      <div class="f">
+        <label for="nm">Nama JJ<span class="rq">*</span></label>
+        <input id="nm" autocomplete="off" autocapitalize="words" maxlength="60" placeholder="Nama / Nickname">
+      </div>
+      <div class="f">
+        <label>Jenis Pelanggan</label>
+        <div class="seg seg-join c2" data-k="bt">
+          <button type="button" data-v="baru" class="on">Baru</button>
+          <button type="button" data-v="lama">Lama</button>
+        </div>
+      </div>
+    </div>
+    <div class="form-card">
+      <div class="f">
+        <label>Status</label>
+        <div class="seg seg-dot c3" data-k="ar">
+          <button type="button" data-v="OTW" class="ky on">OTW</button>
+          <button type="button" data-v="Sudah Datang" class="kg">Sudah Datang</button>
+          <button type="button" data-v="Menunggu" class="kr">Menunggu</button>
+        </div>
+      </div>
+      <div class="f">
+        <label>Pilih Terapis<span class="rq">*</span></label>
+        <div class="seg tp-grid" data-k="tp" id="tp-booking"></div>
+      </div>
+    </div>
+    <div class="form-card">
+      <div class="f">
+        <label for="inf">Informasi Tambahan<span class="rq">*</span></label>
+        <div class="chip-inp" id="infbox">
+          <span class="chip-list" id="infchips"></span>
+          <input id="inf" autocomplete="off" maxlength="300" placeholder="cth: Belum Deal2an">
+        </div>
+        <div class="qc" id="qi"></div>
+      </div>
+    </div>
+    <div class="pv-row">
+      <small>Pesan yang Dikirim:</small>
+      <div class="bub" id="bp"></div>
+    </div>
+    <div class="form-footer">
+      <button type="button" class="cta cta-send" id="bs" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg><span>Kirim</span></button>
+    </div>
+  </section>
+
+  <!-- ===== HALAMAN FORM KONFIRMASI & EDIT TRANSAKSI ===== -->
+  <section class="pg" id="p-selesai">
+    <p class="form-sub" id="csub">Catat pembayaran setelah pelanggan selesai dilayani</p>
+    <div class="form-card">
+      <div class="f">
+        <label>Nama Pelanggan</label>
+        <div class="inner-customer" id="cnl"></div>
+      </div>
+      <div class="f" id="edit-tp-wrap" hidden>
+        <label>Terapis</label>
+        <div class="seg tp-grid" data-k="etp" id="tp-edit"></div>
+      </div>
+    </div>
+    <div class="form-card">
+      <div class="f">
+        <label for="am">Nominal (dalam Ribuan)</label>
+        <div class="amt">
+          <input id="am" inputmode="numeric" autocomplete="off" placeholder="200">
+          <span>.000</span>
+        </div>
+        <small class="hint" id="amh"></small>
+      </div>
+    </div>
+    <div class="form-card">
+      <div class="f">
+        <label>Metode Pembayaran</label>
+        <div class="seg c2" data-k="pay">
+          <button type="button" data-v="cash" class="on">Cash</button>
+          <button type="button" data-v="tf">Transfer</button>
+        </div>
+      </div>
+      <div class="f">
+        <label>Kontak Pelanggan</label>
+        <div class="seg c2" data-k="ct">
+          <button type="button" data-v="wa" class="on">WhatsApp</button>
+          <button type="button" data-v="tele">Michat</button>
+        </div>
+      </div>
+      <div class="f" id="edit-date-wrap" hidden>
+        <label for="edate">Tanggal Transaksi</label>
+        <input type="date" id="edate">
+      </div>
+    </div>
+    <label class="yd" id="yd-wrap">
+      <input type="checkbox" id="yd">
+      <span class="bx"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <svg class="wn" viewBox="0 0 24 24"><path d="M12 3.5L2.5 20h19z"/><path d="M12 10v4.5M12 17.5v.01"/></svg>
+      Jadikan Hari Sebelumnya
+    </label>
+    <div class="pv-row">
+      <small>Pesan yang Dikirim:</small>
+      <div class="bub" id="cp"></div>
+    </div>
+    <div class="form-footer">
+      <div class="two">
+        <button type="button" class="cta ghost" id="cx">Cancel</button>
+        <button type="button" class="cta cta-send" id="cs" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg><span id="cs-txt">Kirim</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HALAMAN PELANGGAN ===== -->
+  <section class="pg" id="p-cust">
+    <div class="search-bar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>
+      <input id="q" type="search" autocomplete="off" placeholder="Cari nama pelanggan...">
+    </div>
+    <div class="sec-head">
+      <h2 class="sec-title">Daftar</h2>
+      <div class="tx-flt-wrap">
+        <button type="button" class="tx-flt-btn" id="cust-flt-btn" aria-haspopup="menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6.2 7.2v5.3l-3.6 1.5v-6.8z"/></svg>
+          <span id="cust-flt-label">Semua</span>
+        </button>
+        <div class="tx-flt-menu" id="cust-flt-menu" role="menu" hidden></div>
+      </div>
+    </div>
+    <div id="cl"></div>
+  </section>
+
+  <!-- ===== HALAMAN PENDAPATAN ===== -->
+  <section class="pg" id="p-hist">
+    <div class="revenue-card">
+      <div class="rev-top">
+        <div>
+          <small>Total Pendapatan</small>
+          <strong id="tot">Rp 0</strong>
+        </div>
+        <span class="summary-pill" id="tots">0 Transaksi</span>
+      </div>
+      <div class="rev-divider"></div>
+      <div class="rev-breakdown" id="hist-sum"></div>
+    </div>
+    <div class="sec-head">
+      <h2 class="sec-title">Transaksi</h2>
+      <div class="tx-flt-wrap">
+        <button type="button" class="tx-flt-btn" id="tx-flt-btn" aria-haspopup="menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6.2 7.2v5.3l-3.6 1.5v-6.8z"/></svg>
+          <span id="tx-flt-label">Semua</span>
+        </button>
+        <div class="tx-flt-menu" id="tx-flt-menu" role="menu" hidden></div>
+      </div>
+    </div>
+    <div id="hl"></div>
+  </section>
+
+  <!-- ===== HALAMAN DATA ===== -->
+  <section class="pg" id="p-data">
+    <div class="data-hero-card">
+      <div class="data-hero-tx">
+        <small>Penyimpanan Lokal</small>
+        <h2>Cadangkan &amp; Pulihkan Data</h2>
+        <p>Seluruh data tersimpan di perangkat</p>
+      </div>
+      <span class="summary-pill"><i class="dot" aria-hidden="true"></i>CSV</span>
+    </div>
+    <div class="sec-head">
+      <h2 class="sec-title">Kelola Data</h2>
+    </div>
+    <div class="app-card data-action-card">
+      <div class="data-action-head">
+        <i class="data-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></i>
+        <div class="data-action-tx">
+          <h3>Ekspor Data</h3>
+          <p>Unduh seluruh data ke file cadangan CSV</p>
+        </div>
+      </div>
+      <button type="button" class="cta" id="dx"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Ekspor ke CSV</button>
+    </div>
+    <div class="app-card data-action-card">
+      <div class="data-action-head">
+        <i class="data-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 16V5M7 9l5-5 5 5M5 20h14"/></svg></i>
+        <div class="data-action-tx">
+          <h3>Impor Data</h3>
+          <p>Pulihkan data dari file CSV yang tersimpan</p>
+        </div>
+      </div>
+      <button type="button" class="cta ghost" id="di"><svg viewBox="0 0 24 24"><path d="M12 16V5M7 9l5-5 5 5M5 20h14"/></svg>Impor dari CSV</button>
+      <input type="file" id="dfile" accept=".csv,text/csv" hidden>
+      <p class="data-note" id="dmsg">Data baru ditambahkan ke data yang ada. Data dengan ID sama dilewati.</p>
+    </div>
+  </section>
+</main>
+
+<!-- Bottom Navigation Konsisten di Seluruh Halaman -->
+<nav class="bottom-navigation">
+  <button type="button" data-go="home" class="on" aria-label="Beranda"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></i>Beranda</button>
+  <button type="button" data-go="cust" aria-label="Pelanggan"><i aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.7.8 2.7 2.4 3 5.2"/></svg></i>Pelanggan</button>
+  <button type="button" data-go="booking" class="booking-button" aria-label="Booking"><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M12 11v6M9 14h6"/></svg></i>Booking</button>
+  <button type="button" data-go="hist" aria-label="Pendapatan"><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10.5h18M16.5 15.5h1.5"/></svg></i>Pendapatan</button>
+  <button type="button" data-go="data" aria-label="Data"><i aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></i>Data</button>
+</nav>
+
+<!-- Panel Bawah Detail & Notifikasi Toast -->
+<div class="ov" id="ov" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shn" id="shb"></div>
+</div>
+<div class="toast" id="ts" role="status"></div>
+
+<script>
+// ===== 1. KONFIGURASI TERPUSAT & UTILITAS =====
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+// Satu sumber data untuk seluruh terapis
+const THERAPIST_LIST = [
+  { name: 'Tini', phone: '+6285353711813' },
+  { name: 'Desvie', phone: '085168944844' }
+];
+const TERAPIS = {};
+THERAPIST_LIST.forEach(t => { TERAPIS[t.name] = t.phone; });
+const DEFAULT_TP = THERAPIST_LIST[0].name;
+
+const TZ = 'Asia/Makassar';
+const TZ_OFFSET = '+08:00';
+const WITA_MS = 8 * 3600 * 1000;
+const KEY = 'spaflow:v1';
+const KEY_DIRTY = KEY + ':dirty';
+const KEY_PEND = KEY + ':pend';
+const KEY_DEL = KEY + ':del';
+
+const KD = 250;     // Biaya kamar harian (dalam ribuan)
+const KP = 50;      // Komisi per transaksi < Rp 500.000 (dalam ribuan)
+const KP_HI = 100;  // Komisi per transaksi >= Rp 500.000 (dalam ribuan)
+const KP_BATAS = 500;
+
+const QI = ['Belum Deal2an', 'Santai Aja', 'Bawa Rokok', '150', '2x Main'];
+const PT = { cash: 'Cash', tf: 'TF' };
+const CT = { wa: 'WA', tele: 'MC' };
+const ST_CLASS = { OTW: 'otw', 'Sudah Datang': 'dtg', Menunggu: 'tgg' };
+const ST_LIST = ['OTW', 'Sudah Datang', 'Menunggu'];
+const CSV_COLS = [
+  'tipe', 'id', 'tanggal', 'jam', 'nama', 'jenis', 'status', 'info',
+  'nomor', 'nominal_ribuan', 'metode', 'kontak', 'selesai', 'urutan_selesai', 'ts', 'terapis',
+  'orig_ts', 'booking_id'
+];
+const PAGE_TITLES = {
+  home: 'Awanly Entertain',
+  cust: 'Pelanggan',
+  hist: 'Pendapatan',
+  data: 'Data',
+  booking: 'Booking',
+  selesai: 'Konfirmasi'
+};
+
+const hasOwn = (obj, k) => Object.prototype.hasOwnProperty.call(obj, k);
+const pad = n => String(n).padStart(2, '0');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const normStatus = a => ({ Otw: 'OTW', 'Sudah datang': 'Sudah Datang' }[a] || a);
+const key = n => String(n || '').trim().replace(/\s+/g, ' ').toLowerCase();
+const normName = n => String(n || '').trim().replace(/\s+/g, ' ');
+const safeTerapis = tp => (typeof tp === 'string' && hasOwn(TERAPIS, tp)) ? tp : '';
+const rp = k => (k < 0 ? '-' : '') + 'Rp ' + Math.abs(Math.round(k * 1000)).toLocaleString('id-ID');
+
+// Utilitas tanggal & waktu terkunci pada Asia/Makassar (UTC+8, tanpa DST)
+const witaDate = t => new Date((t instanceof Date ? t.getTime() : Number(t)) + WITA_MS);
+const day = (d = Date.now()) => {
+  const dt = witaDate(d);
+  return `${dt.getUTCFullYear()}-${pad(dt.getUTCMonth() + 1)}-${pad(dt.getUTCDate())}`;
+};
+const TD = () => day(Date.now());
+const tsOfDay = (ymd, hh = 12, mm = 0, ss = 0) => new Date(`${ymd}T${pad(hh)}:${pad(mm)}:${pad(ss)}${TZ_OFFSET}`).getTime();
+const addD = (k, n) => {
+  const d = new Date(tsOfDay(k, 12, 0, 0));
+  d.setUTCDate(d.getUTCDate() + n);
+  return day(d);
+};
+const isValidDate = s => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+  const t = tsOfDay(s, 12, 0, 0);
+  return isFinite(t) && day(t) === s;
+};
+const fdt = (k, o) => {
+  const t = tsOfDay(k, 12, 0, 0);
+  try {
+    return new Date(t).toLocaleDateString('id-ID', { timeZone: TZ, ...o });
+  } catch (e) {
+    return new Date(t).toLocaleDateString('id-ID', o);
+  }
+};
+const hmParts = t => {
+  const dt = witaDate(t);
+  return { h: dt.getUTCHours(), m: dt.getUTCMinutes() };
+};
+const tm = t => {
+  const { h, m } = hmParts(t);
+  return pad(h) + '.' + pad(m);
+};
+const hmMinutes = t => {
+  const { h, m } = hmParts(t);
+  return h * 60 + m;
+};
+const wa62 = raw => {
+  const digits = String(raw || '').replace(/\D/g, '');
+  if (!digits) return '';
+  if (digits.startsWith('62')) return digits;
+  if (digits.startsWith('0')) return '62' + digits.slice(1);
+  return '62' + digits;
+};
+
+// ===== 2. STATE & STORAGE LOKAL =====
+function readFlag(k) {
+  try { return localStorage.getItem(k) === '1'; } catch (e) { return false; }
+}
+function loadLS(k, fallback) {
+  try {
+    const raw = localStorage.getItem(k);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (e) {
+    return fallback;
+  }
+}
+function saveLS(k, val) {
+  try { localStorage.setItem(k, JSON.stringify(val)); } catch (e) {}
+}
+function removeLS(k) {
+  try { localStorage.removeItem(k); } catch (e) {}
+}
+function normalizeDB(obj) {
+  return {
+    b: obj && Array.isArray(obj.b) ? obj.b : [],
+    t: obj && Array.isArray(obj.t) ? obj.t : []
+  };
+}
+function normalizeIdBuckets(obj) {
+  return {
+    b: obj && Array.isArray(obj.b) ? [...new Set(obj.b.filter(Boolean))] : [],
+    t: obj && Array.isArray(obj.t) ? [...new Set(obj.t.filter(Boolean))] : []
+  };
+}
+
+let db = normalizeDB(loadLS(KEY, { b: [], t: [] }));
+let pending = normalizeIdBuckets(loadLS(KEY_PEND, { b: [], t: [] }));
+let tombstones = normalizeIdBuckets(loadLS(KEY_DEL, { b: [], t: [] }));
+
+if (readFlag(KEY_DIRTY) && !pending.b.length && !pending.t.length) {
+  pending = { b: db.b.map(x => x.id), t: db.t.map(x => x.id) };
+  saveLS(KEY_PEND, pending);
+  removeLS(KEY_DIRTY);
+}
+
+const S = { bt: 'baru', ar: 'OTW', tp: '', etp: '', pay: 'cash', ct: 'wa' };
+let activePage = 'home';
+let returnPage = 'home';
+let sel = null;
+let cur = null;
+let editTxId = null;
+let custFilter = 'semua';
+let txFilter = 'semua'; // Filter tampilan transaksi di halaman Pendapatan
+let btManual = false;
+let infoTags = [];
+let cxT = null;
+let toastT = null;
+let midnightT = null;
+
+const SD = () => sel || TD();
+const B = () => db.b.find(x => x.id === cur);
+const TX = () => db.t.find(x => x.id === editTxId);
+
+function markPending(kind, id) {
+  if (!id) return;
+  if (!pending[kind].includes(id)) pending[kind].push(id);
+  tombstones[kind] = tombstones[kind].filter(v => v !== id);
+  saveLS(KEY_PEND, pending);
+  saveLS(KEY_DEL, tombstones);
+}
+function markDeleted(kind, id) {
+  if (!id) return;
+  if (!tombstones[kind].includes(id)) tombstones[kind].push(id);
+  pending[kind] = pending[kind].filter(v => v !== id);
+  saveLS(KEY_PEND, pending);
+  saveLS(KEY_DEL, tombstones);
+}
+
+// ===== 3. ATURAN BISNIS =====
+function nBook(n) {
+  const k = key(n);
+  return k ? db.b.filter(x => x.name && key(x.name) === k).length : 0;
+}
+const autoJenis = n => nBook(n) > 0 ? 'lama' : 'baru';
+
+function rolloverBookings(today = TD()) {
+  const kandidat = db.b
+    .filter(x => !x.done && isValidDate(x.date) && x.date < today)
+    .sort((a, b) => ((a.origTs || a.ts) - (b.origTs || b.ts)) || String(a.id).localeCompare(String(b.id)));
+  if (!kandidat.length) return [];
+
+  const terpakai = new Set();
+  db.b.forEach(x => {
+    if (x.date === today && x.ts) terpakai.add(hmMinutes(x.ts));
+  });
+
+  let menit = 1;
+  const changed = [];
+  kandidat.forEach(x => {
+    while (terpakai.has(menit) && menit < 1440) menit++;
+    terpakai.add(menit);
+    if (!x.origTs) x.origTs = x.ts;
+    x.date = today;
+    x.ts = tsOfDay(today, Math.floor(menit / 60) % 24, menit % 60, 0);
+    changed.push(x.id);
+  });
+  return changed;
+}
+
+function scheduleMidnightRollover() {
+  clearTimeout(midnightT);
+  const nextDay = addD(TD(), 1);
+  const target = tsOfDay(nextDay, 0, 0, 5);
+  const delay = Math.max(1000, target - Date.now());
+  midnightT = setTimeout(() => {
+    const rolled = rolloverBookings();
+    if (rolled.length) {
+      rolled.forEach(id => markPending('b', id));
+      save();
+    }
+    renderActive();
+    scheduleMidnightRollover();
+  }, delay);
+}
+
+const ord = a => [
+  ...a.filter(x => x.done).sort((p, q) => (p.cno || 0) - (q.cno || 0) || p.ts - q.ts),
+  ...a.filter(x => !x.done).sort((p, q) => p.ts - q.ts)
+];
+const nextNo = (d = TD()) => Math.max(0, ...db.t.filter(x => x.date === d).map(x => x.no)) + 1;
+function yesterdayTs(d) {
+  const base = tsOfDay(d, 23, 59, 0);
+  const maxExisting = Math.max(
+    base - 1000,
+    ...db.t.filter(x => x.date === d && x.ts >= base).map(x => x.ts)
+  );
+  return Math.min(maxExisting + 1000, tsOfDay(d, 23, 59, 59));
+}
+const komisiPerTx = amt => amt >= KP_BATAS ? KP_HI : KP;
+
+function findBookingForTx(tx, bookings = db.b) {
+  if (!tx) return null;
+  if (tx.bid) {
+    const direct = bookings.find(b => b && b.id === tx.bid);
+    if (direct) return direct;
+  }
+  const doneSameDay = bookings.filter(b => b && b.done && b.date === tx.date);
+  const byCno = tx.no ? doneSameDay.find(b => b.cno && b.cno === tx.no) : null;
+  if (byCno) return byCno;
+  const nm = key(tx.name);
+  if (!nm) return null;
+  return doneSameDay
+    .filter(b => key(b.name) === nm)
+    .sort((a, b) => Math.abs((a.ts || 0) - (tx.ts || 0)) - Math.abs((b.ts || 0) - (tx.ts || 0)))[0] || null;
+}
+function findTxForBooking(b, txs = db.t) {
+  if (!b) return null;
+  const direct = txs.find(t => t && t.bid === b.id);
+  if (direct) return direct;
+  const sameDay = txs.filter(t => t && t.date === b.date);
+  const byNo = b.cno ? sameDay.find(t => t.no === b.cno) : null;
+  if (byNo) return byNo;
+  const nm = key(b.name);
+  if (!nm) return null;
+  return sameDay
+    .filter(t => key(t.name) === nm)
+    .sort((a, y) => Math.abs((a.ts || 0) - (b.ts || 0)) - Math.abs((y.ts || 0) - (b.ts || 0)))[0] || null;
+}
+function txTerapis(tx, bookings = db.b) {
+  if (tx && safeTerapis(tx.terapis)) return tx.terapis;
+  const b = findBookingForTx(tx, bookings);
+  if (b && safeTerapis(b.terapis)) return b.terapis;
+  return DEFAULT_TP;
+}
+
+function calcSummary(txs, bookings = db.b) {
+  const seen = new Set();
+  const valid = [];
+  (txs || []).forEach(x => {
+    if (!x || !(x.amt > 0)) return;
+    if (x.id) {
+      if (seen.has(x.id)) return;
+      seen.add(x.id);
+    }
+    valid.push(x);
+  });
+
+  const emptyTp = () => ({ gross: 0, kom: 0, room: 0, net: 0, count: 0 });
+  const byTp = {};
+  THERAPIST_LIST.forEach(t => { byTp[t.name] = emptyTp(); });
+
+  valid.forEach(x => {
+    const tp = txTerapis(x, bookings);
+    if (!byTp[tp]) byTp[tp] = emptyTp();
+    byTp[tp].gross += x.amt;
+    byTp[tp].kom += komisiPerTx(x.amt);
+    byTp[tp].count++;
+  });
+
+  const active = THERAPIST_LIST.map(t => t.name).filter(n => byTp[n].count > 0);
+  const roomTotal = active.length ? KD : 0;
+
+  if (active.length) {
+    const totalRp = KD * 1000;
+    const baseRp = Math.floor(totalRp / active.length);
+    let remRp = totalRp - baseRp * active.length;
+    active.forEach(tp => {
+      const shareRp = baseRp + (remRp > 0 ? 1 : 0);
+      if (remRp > 0) remRp--;
+      byTp[tp].room = shareRp / 1000;
+      byTp[tp].net = byTp[tp].gross - byTp[tp].kom - byTp[tp].room;
+    });
+  }
+
+  const tot = valid.reduce((s, x) => s + x.amt, 0);
+  const komTx = active.reduce((s, tp) => s + byTp[tp].kom, 0);
+  const kom = komTx + roomTotal;
+  const net = tot - kom;
+
+  return { tot, kom, net, room: roomTotal, komTx, activeCount: active.length, byTp };
+}
+
+function custs() {
+  const m = {};
+  const get = (n, ts) => {
+    const k = key(n);
+    if (!m[k]) m[k] = { name: n, b: 0, t: [], last: 0, nameTs: -1, hasLama: false };
+    if (ts >= m[k].nameTs) { m[k].name = n; m[k].nameTs = ts; }
+    return m[k];
+  };
+  db.b.forEach(x => {
+    const c = get(x.name, x.ts || 0);
+    c.b++;
+    if (x.type === 'lama') c.hasLama = true;
+    c.last = Math.max(c.last, x.ts || 0);
+  });
+  db.t.forEach(x => {
+    const c = get(x.name, x.ts || 0);
+    c.t.push(x);
+    c.last = Math.max(c.last, x.ts || 0);
+  });
+  return Object.values(m)
+    .map(c => {
+      const v = Math.max(c.t.length, c.b);
+      return {
+        name: c.name,
+        b: c.b,
+        t: c.t,
+        last: c.last,
+        type: (v > 1 || c.hasLama) ? 'lama' : 'baru',
+        v,
+        sum: c.t.reduce((s, x) => s + x.amt, 0)
+      };
+    })
+    .sort((a, b) => b.last - a.last);
+}
+
+function buildBookingMsg(name, arrival, type, info) {
+  const i = String(info || '').trim();
+  return `${String(name || '').trim() || 'Nama'} 💚 ${arrival}\ninfo: JJ ${type === 'lama' ? 'Lama' : 'Baru'}${i ? ', ' + i : ''}`;
+}
+function buildConfirmMsg(no, name, amt, pay, ct) {
+  return `${no} ❤️ ${name || 'Nama'} ${amt > 0 ? amt : '…'} ${PT[pay] || 'Cash'} ${CT[ct] || 'WA'}`;
+}
+const bmsg = () => buildBookingMsg($('#nm').value, S.ar, S.bt, getInfoText());
+function cmsg() {
+  const a = Math.floor(+$('#am').value);
+  if (editTxId) {
+    const tx = TX();
+    if (!tx) return buildConfirmMsg('?', 'Nama', a, S.pay, S.ct);
+    const ed = $('#edate').value;
+    const d = isValidDate(ed) ? ed : tx.date;
+    const no = d === tx.date ? tx.no : nextNo(d);
+    return buildConfirmMsg(no, tx.name, a, S.pay, S.ct);
+  }
+  const b = B();
+  const d = $('#yd').checked ? addD(TD(), -1) : (b ? b.date : TD());
+  return buildConfirmMsg(nextNo(d), b ? b.name : 'Nama', a, S.pay, S.ct);
+}
+
+// ===== 4. SINKRONISASI GOOGLE SHEETS MELALUI CLOUDFLARE WORKER =====
+// Alamat Worker Awanly. API_TOKEN disimpan aman di Cloudflare, bukan di file ini.
+const API_URL = 'https://awanly-api.berri-primaputra.workers.dev/';
+
+let snap = { b: {}, t: {} };
+let syncing = false;
+let loaded = false;
+
+async function apiRequest(method, payload) {
+  const options = {
+    method,
+    headers: {},
+    cache: 'no-store'
+  };
+
+  if (method === 'POST') {
+    options.headers['Content-Type'] = 'application/json';
+    options.body = JSON.stringify({
+      action: 'applyChanges',
+      changes: payload
+    });
+  }
+
+  const response = await fetch(API_URL, options);
+  const raw = await response.text();
+
+  let data;
+  try {
+    data = JSON.parse(raw);
+  } catch (e) {
+    throw new Error('Respons server bukan JSON yang valid.');
+  }
+
+  if (!response.ok || data.ok === false) {
+    throw new Error(data.message || `Permintaan gagal (${response.status})`);
+  }
+
+  return data;
+}
+
+function setStatus(s) {
+  const e = $('#st');
+  if (!e) return;
+  e.className = 'hdr-pill' + (s && s !== 'ok' && s !== 'lokal' ? ' ' + s : '');
+  if (s === 'err') toast('Gagal tersambung ke Google Sheets. Ketuk tanggal untuk mengulang');
+}
+
+function save() {
+  saveLS(KEY, db);
+  sync();
+}
+
+function diff() {
+  const ch = { ub: [], ut: [], xb: [], xt: [] };
+  [['b', 'ub', 'xb'], ['t', 'ut', 'xt']].forEach(([k, u, x]) => {
+    const alive = {};
+    db[k].forEach(r => {
+      const j = JSON.stringify(r);
+      alive[r.id] = 1;
+      if (snap[k][r.id] !== j) ch[u].push(JSON.parse(j));
+    });
+    Object.keys(snap[k]).forEach(id => {
+      if (!alive[id]) ch[x].push(id);
+    });
+  });
+  return ch;
+}
+
+async function sync() {
+  if (syncing || !loaded) return;
+
+  const ch = diff();
+  if (!ch.ub.length && !ch.ut.length && !ch.xb.length && !ch.xt.length) {
+    pending = { b: [], t: [] };
+    tombstones = { b: [], t: [] };
+    removeLS(KEY_PEND);
+    removeLS(KEY_DEL);
+    removeLS(KEY_DIRTY);
+    setStatus('ok');
+    return;
+  }
+
+  syncing = true;
+  setStatus('sync');
+
+  try {
+    await apiRequest('POST', ch);
+
+    [['b', 'ub', 'xb'], ['t', 'ut', 'xt']].forEach(([k, u, x]) => {
+      ch[u].forEach(r => {
+        const j = JSON.stringify(r);
+        snap[k][r.id] = j;
+        const curItem = db[k].find(v => v.id === r.id);
+        if (curItem && JSON.stringify(curItem) === j) {
+          pending[k] = pending[k].filter(id => id !== r.id);
+        }
+      });
+      ch[x].forEach(id => {
+        delete snap[k][id];
+        tombstones[k] = tombstones[k].filter(v => v !== id);
+      });
+    });
+
+    saveLS(KEY_PEND, pending);
+    saveLS(KEY_DEL, tombstones);
+    syncing = false;
+    await sync();
+  } catch (err) {
+    syncing = false;
+    try { console.error('Sync gagal:', err); } catch (e) {}
+    setStatus('err');
+  }
+}
+
+async function loadServer(manual = false) {
+  if (syncing) {
+    if (manual) toast('Sedang menyinkronkan data...');
+    return;
+  }
+
+  setStatus('load');
+
+  try {
+    const raw = await apiRequest('GET');
+    const server = normalizeDB(raw);
+    snap = { b: {}, t: {} };
+    ['b', 't'].forEach(k => server[k].forEach(r => {
+      snap[k][r.id] = JSON.stringify(r);
+    }));
+
+    const hasPending = pending.b.length || pending.t.length ||
+      tombstones.b.length || tombstones.t.length;
+
+    if (hasPending) {
+      ['b', 't'].forEach(k => {
+        const delSet = new Set(tombstones[k]);
+        const pendSet = new Set(pending[k]);
+        const merged = new Map();
+        server[k].forEach(r => {
+          if (!delSet.has(r.id)) merged.set(r.id, r);
+        });
+        db[k].forEach(r => {
+          if (pendSet.has(r.id) && !delSet.has(r.id)) merged.set(r.id, r);
+        });
+        server[k] = [...merged.values()];
+      });
+    }
+
+    db = server;
+    loaded = true;
+    const rolled = rolloverBookings();
+    rolled.forEach(id => markPending('b', id));
+    saveLS(KEY, db);
+    renderActive();
+
+    if (rolled.length || hasPending) sync();
+    else setStatus('ok');
+
+    if (manual) toast('Data berhasil dimuat ulang');
+  } catch (err) {
+    try { console.error('Gagal memuat data:', err); } catch (e) {}
+    setStatus('err');
+    if (manual) toast('Gagal memuat data dari Google Sheets');
+  }
+}
+
+// ===== 5. NOTIFIKASI & WHATSAPP =====
+function toast(m, href) {
+  const t = $('#ts');
+  const link = href ? ` <a href="${esc(href)}" target="_blank" rel="noopener">Buka WhatsApp</a>` : '';
+  t.innerHTML = esc(m) + link;
+  t.style.pointerEvents = href ? 'auto' : 'none';
+  t.classList.add('on');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => t.classList.remove('on'), href ? 9000 : 2600);
+}
+
+function openWA(m, tp) {
+  const valid = safeTerapis(tp);
+  if (!valid) {
+    toast('Terapis tidak dikenali, pesan WhatsApp tidak dibuka');
+    return '';
+  }
+  const num = wa62(TERAPIS[valid]);
+  if (!num) {
+    toast('Nomor WhatsApp ' + valid + ' tidak valid');
+    return '';
+  }
+  const u = `https://wa.me/${num}?text=${encodeURIComponent(m)}`;
+  const a = document.createElement('a');
+  a.href = u;
+  a.target = '_blank';
+  a.rel = 'noopener';
+  document.body.append(a);
+  a.click();
+  a.remove();
+  return u;
+}
+
+// ===== 6. IKON, KOMPONEN REUSABLE, & RENDER UI =====
+const ic = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const IC = {
+  nav: '<svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>',
+  check: ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
+  wait: ic('<path d="M7 3h10M7 21h10M8 3v4l4 5-4 5v4M16 3v4l-4 5 4 5v4"/>'),
+  user: ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'),
+  users: ic('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.7.8 2.7 2.4 3 5.2"/>'),
+  clock: ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+  calPlus: ic('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M12 11v6M9 14h6"/>'),
+  wallet: ic('<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10.5h18M16.5 15.5h1.5"/>'),
+  pencil: ic('<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>')
+};
+const ST_ICON = { OTW: IC.nav, 'Sudah Datang': IC.check, Menunggu: IC.wait };
+const av = n => `<i class="avatar">${esc((String(n || '').trim()[0] || '?').toUpperCase())}</i>`;
+const chip = (t, c, i = '') => `<span class="ch ${c}">${i}${t}</span>`;
+const typeChip = t => t === 'lama' ? chip('Lama', 'lm') : chip('Baru', 'nw');
+const contactChip = ct => ct === 'tele' ? chip('Michat', 'mc ch-dot') : chip('WhatsApp', 'wa ch-dot');
+
+/** Komponen empty state reusable untuk Beranda, Pelanggan, dan Pendapatan. */
+function emptyState(iconSvg, title, desc) {
+  return `<div class="empty-state-card">` +
+    `<div class="empty-state-icon">${iconSvg}</div>` +
+    `<h3>${esc(title)}</h3>` +
+    `<p>${esc(desc)}</p>` +
+  `</div>`;
+}
+
+function renderTherapistPickers() {
+  const html = THERAPIST_LIST.map(t => {
+    const initial = esc((t.name[0] || '?').toUpperCase());
+    return `<button type="button" class="tp-card" data-v="${esc(t.name)}" aria-pressed="false">` +
+      `<span class="tp-av">${initial}<span class="tp-ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>` +
+      `<span class="tp-nm">${esc(t.name)}</span></button>`;
+  }).join('');
+  $('#tp-booking').innerHTML = html;
+  $('#tp-edit').innerHTML = html;
+}
+
+const CUST_FILTERS = [
+  { val: 'semua', label: 'Semua' },
+  { val: 'baru', label: 'Baru' },
+  { val: 'lama', label: 'Lama' },
+  { sep: true },
+  { val: 'wa', label: 'WA' },
+  { val: 'tele', label: 'MC' }
+];
+
+function renderDropdownMenu(menuId, btnId, labelId, items, activeVal, dataAttr) {
+  const menu = $('#' + menuId);
+  const btn = $('#' + btnId);
+  const lbl = $('#' + labelId);
+  if (!menu || !btn || !lbl) return;
+  let activeLabel = 'Semua';
+  menu.innerHTML = items.map(it => {
+    if (it.sep) return '<div class="tx-flt-sep" role="separator"></div>';
+    const on = activeVal === it.val;
+    if (on) activeLabel = it.label;
+    return `<button type="button" class="tx-flt-opt${on ? ' on' : ''}" role="menuitemradio" aria-checked="${on}" ${dataAttr}="${esc(it.val)}">${esc(it.label)}${on ? '<span>✓</span>' : ''}</button>`;
+  }).join('');
+  lbl.textContent = activeLabel;
+  btn.classList.toggle('active', activeVal !== 'semua');
+}
+
+function renderCustFilterMenu() {
+  renderDropdownMenu('cust-flt-menu', 'cust-flt-btn', 'cust-flt-label', CUST_FILTERS, custFilter, 'data-cf');
+}
+
+function renderTxFilterMenu() {
+  const items = [
+    { val: 'semua', label: 'Semua' },
+    ...THERAPIST_LIST.map(t => ({ val: t.name, label: t.name })),
+    { sep: true },
+    { val: 'cash', label: 'Cash' },
+    { val: 'tf', label: 'TF' }
+  ];
+  renderDropdownMenu('tx-flt-menu', 'tx-flt-btn', 'tx-flt-label', items, txFilter, 'data-txf');
+}
+
+function closeFilterMenus() {
+  [['tx-flt-menu', 'tx-flt-btn'], ['cust-flt-menu', 'cust-flt-btn']].forEach(([mId, bId]) => {
+    const menu = $('#' + mId);
+    const btn = $('#' + bId);
+    if (menu) menu.hidden = true;
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  });
+}
+
+function updateHeader() {
+  $('#st-txt').textContent = fdt(TD(), { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+  const titleEl = $('#hdr-title');
+  if (titleEl) {
+    if (activePage === 'selesai') titleEl.textContent = editTxId ? 'Edit Transaksi' : 'Konfirmasi';
+    else if (PAGE_TITLES[activePage]) titleEl.textContent = PAGE_TITLES[activePage];
+  }
+  $('#st').hidden = !(activePage === 'home' || activePage === 'data' || activePage === 'booking' || activePage === 'selesai');
+  $('#hdr-cust-badge').hidden = activePage !== 'cust';
+  $('#hdr-date-nav').hidden = activePage !== 'hist';
+}
+
+function setSeg(g) {
+  if (!g) return;
+  [...g.children].forEach(b => {
+    const on = b.dataset.v === S[g.dataset.k];
+    b.classList.toggle('on', on);
+    if (g.dataset.k === 'tp' || g.dataset.k === 'etp') {
+      b.setAttribute('aria-pressed', String(on));
+    }
+  });
+}
+
+function allInfoTokens() {
+  const seen = new Set();
+  const out = [];
+  const push = raw => {
+    const t = String(raw || '').trim();
+    if (!t) return;
+    const low = t.toLowerCase();
+    if (seen.has(low)) return;
+    seen.add(low);
+    out.push(t);
+  };
+  infoTags.forEach(push);
+  $('#inf').value.split(',').forEach(push);
+  return out;
+}
+const getInfoText = () => allInfoTokens().join(', ');
+
+function addInfoTag(raw) {
+  let added = false;
+  String(raw || '').split(',').forEach(part => {
+    const t = part.trim().slice(0, 60);
+    if (!t) return;
+    const low = t.toLowerCase();
+    if (!infoTags.some(x => x.toLowerCase() === low)) {
+      infoTags.push(t);
+      added = true;
+    }
+  });
+  return added;
+}
+
+function removeInfoTag(index) {
+  if (index >= 0 && index < infoTags.length) {
+    infoTags.splice(index, 1);
+    preview();
+  }
+}
+
+function renderInfoChips() {
+  const wrap = $('#infchips');
+  if (wrap) {
+    wrap.innerHTML = infoTags.map((tag, i) =>
+      `<span class="tag-chip"><span>${esc(tag)}</span><button type="button" class="tag-x" data-rm="${i}" aria-label="Hapus ${esc(tag)}">✕</button></span>`
+    ).join('');
+  }
+  const inp = $('#inf');
+  if (inp) inp.placeholder = infoTags.length ? '' : 'cth: Belum Deal2an';
+}
+
+function qchips() {
+  const selected = new Set(allInfoTokens().map(s => s.toLowerCase()));
+  $('#qi').innerHTML = QI.map((q, i) =>
+    selected.has(q.toLowerCase()) ? '' : `<button type="button" data-q="${i}">${esc(q)}</button>`
+  ).join('');
+}
+
+function preview() {
+  const a = Math.floor(+$('#am').value);
+  if (activePage === 'booking') {
+    renderInfoChips();
+    $('#bp').textContent = bmsg();
+    $('#bs').disabled = !($('#nm').value.trim() && getInfoText() && S.tp);
+    qchips();
+  }
+  if (activePage === 'selesai') {
+    $('#cp').textContent = cmsg();
+    $('#amh').textContent = a >= 100 ? rp(a) : a > 0 ? 'Minimal 3 Digit' : 'Contoh: 200 = Rp 200.000';
+    const targetOk = editTxId ? Boolean(TX() && S.etp && isValidDate($('#edate').value) && $('#edate').value <= TD()) : Boolean(B());
+    $('#cs').disabled = !(targetOk && a >= 100);
+  }
+}
+
+function nameHint() {
+  if (!btManual) {
+    S.bt = autoJenis($('#nm').value);
+    setSeg($('[data-k=bt]'));
+  }
+  preview();
+}
+
+function home() {
+  const d = TD();
+  const bs = db.b.filter(x => x.date === d);
+  const ts = db.t.filter(x => x.date === d);
+  const activeTpSet = new Set();
+  bs.forEach(x => { if (safeTerapis(x.terapis)) activeTpSet.add(x.terapis); });
+  ts.forEach(x => { activeTpSet.add(txTerapis(x, db.b)); });
+
+  $('#rev').textContent = rp(ts.reduce((s, x) => s + x.amt, 0));
+  $('#revs').textContent = activeTpSet.size + ' Terapis';
+  $('#nb').textContent = bs.length;
+  $('#ns').textContent = ts.length;
+
+  $('#recent').innerHTML = bs.length
+    ? ord(bs).map((x, i) => {
+      const st = normStatus(x.arrival);
+      const badge = x.done
+        ? chip('Selesai', 'sl', IC.check)
+        : chip(esc(st), ST_CLASS[st] || 'otw', ST_ICON[st] || IC.nav);
+      return `<button type="button" class="booking-item" ${x.done ? `data-bd="${esc(x.id)}"` : `data-b="${esc(x.id)}"`}>` +
+        `<i class="num-badge">${i + 1}</i>` +
+        `<b class="bk-name">${esc(x.name)}</b>` +
+        `<span class="bk-tp">${IC.user}${esc(x.terapis || DEFAULT_TP)}</span>` +
+        `<span class="bk-tm">${IC.clock}${tm(x.ts)}</span>` +
+        `<span class="bk-st">${badge}</span>` +
+      `</button>`;
+    }).reverse().join('')
+    : emptyState(IC.calPlus, 'Belum Ada Booking', 'Ketuk tombol Booking di bawah untuk menambahkan jadwal hari ini.');
+}
+
+function konf() {
+  const isEdit = Boolean(editTxId);
+  const tx = isEdit ? TX() : null;
+  const b = isEdit ? (B() || (tx ? findBookingForTx(tx) : null)) : B();
+
+  $('#csub').textContent = isEdit
+    ? 'Perbarui nominal, terapis, metode, kontak, atau tanggal'
+    : 'Catat pembayaran setelah pelanggan selesai dilayani';
+  $('#edit-tp-wrap').hidden = !isEdit;
+  $('#edit-date-wrap').hidden = !isEdit;
+  $('#yd-wrap').hidden = isEdit;
+  $('#cs-txt').textContent = isEdit ? 'Simpan' : 'Kirim';
+  if (!$('#cx').classList.contains('arm')) {
+    $('#cx').textContent = isEdit ? 'Hapus' : 'Cancel';
+  }
+  $('#edate').max = TD();
+
+  if (isEdit && tx) {
+    const info = b ? `Booking ${tm(b.origTs || b.ts)}${b.info ? ' · ' + esc(b.info) : ''}` : `Transaksi No. ${tx.no}`;
+    $('#cnl').innerHTML = `${av(tx.name)}<span class="item-tx"><b>${esc(tx.name)}</b><small>${info}</small></span>${b ? typeChip(b.type) : contactChip(tx.ct)}`;
+  } else if (b) {
+    $('#cnl').innerHTML = `${av(b.name)}<span class="item-tx"><b>${esc(b.name)}</b><small>Booking ${tm(b.origTs || b.ts)} · ${esc(b.terapis || DEFAULT_TP)}${b.info ? ' · ' + esc(b.info) : ''}</small></span>${typeChip(b.type)}`;
+  } else {
+    $('#cnl').innerHTML = '<span class="item-tx"><small>Data tidak ditemukan.</small></span>';
+  }
+  preview();
+}
+
+function cust() {
+  const all = custs();
+  const q = key($('#q').value);
+  const byFilter = all.filter(c => {
+    if (custFilter === 'semua') return true;
+    if (custFilter === 'baru' || custFilter === 'lama') return c.type === custFilter;
+    if (custFilter === 'wa' || custFilter === 'tele') return c.t.some(x => x.ct === custFilter);
+    return true;
+  });
+  const filtered = byFilter.filter(c => key(c.name).includes(q));
+  renderCustFilterMenu();
+  $('#cc').textContent = all.length + ' Pelanggan';
+
+  if (filtered.length) {
+    $('#cl').innerHTML = filtered.map(c =>
+      `<button type="button" class="customer-item" data-n="${esc(c.name)}">${av(c.name)}<span class="item-tx"><b>${esc(c.name)}</b><small>${c.v} Kunjungan · ${rp(c.sum)}</small></span>${typeChip(c.type)}</button>`
+    ).join('');
+  } else if (!all.length) {
+    $('#cl').innerHTML = emptyState(IC.users, 'Belum Ada Pelanggan', 'Data pelanggan akan otomatis tercatat setelah ada booking yang selesai.');
+  } else if (q) {
+    $('#cl').innerHTML = emptyState(IC.users, 'Tidak Ditemukan', 'Tidak ada nama pelanggan yang cocok dengan pencarian Anda.');
+  } else {
+    const fltLabel = ({ baru: 'Baru', lama: 'Lama', wa: 'WA', tele: 'MC' })[custFilter] || '';
+    $('#cl').innerHTML = emptyState(IC.users, `Belum Ada Pelanggan ${fltLabel}`, 'Coba pilih filter Semua untuk melihat seluruh data pelanggan.');
+  }
+}
+
+function hist() {
+  const t = TD();
+  const d = SD();
+  const allDay = db.t.filter(x => x.date === d).sort((p, q) => q.no - p.no);
+  // Ringkasan SELALU dihitung dari seluruh transaksi tanggal ini (tidak terpengaruh filter tampilan)
+  const { tot, kom, byTp } = calcSummary(allDay, db.b);
+  const visible = allDay.filter(x => {
+    if (txFilter === 'semua') return true;
+    if (txFilter === 'cash' || txFilter === 'tf') return x.pay === txFilter;
+    return txTerapis(x, db.b) === txFilter;
+  });
+
+  $('#pd').value = d;
+  $('#pd').max = t;
+  $('#dnext').disabled = d >= t;
+  $('#dlab').textContent = fdt(d, { day: 'numeric', month: 'short', year: 'numeric' });
+  $('#tot').textContent = rp(tot);
+  $('#tots').textContent = allDay.length + ' Transaksi';
+
+  $('#hist-sum').innerHTML =
+    `<div class="rev-col"><small>Komisi Admin</small><strong>${rp(kom)}</strong></div>` +
+    THERAPIST_LIST.map(tp => {
+      const val = byTp[tp.name] ? byTp[tp.name].net : 0;
+      return `<div class="rev-col"><small>${esc(tp.name)}</small><strong class="${val < 0 ? 'neg' : ''}">${rp(val)}</strong></div>`;
+    }).join('');
+
+  renderTxFilterMenu();
+
+  if (visible.length) {
+    $('#hl').innerHTML = visible.map(x => {
+      const tp = txTerapis(x, db.b);
+      return `<button type="button" class="transaction-item" data-tx="${esc(x.id)}">` +
+        `<i class="num-badge">${x.no}</i>` +
+        `<span class="item-tx"><b>${esc(x.name)}</b><small>${tm(x.ts)} · ${esc(tp)} · ${x.pay === 'tf' ? 'Transfer' : 'Cash'} · ${CT[x.ct] || 'WA'}</small></span>` +
+        `<b class="tx-amt">${rp(x.amt)}</b>` +
+      `</button>`;
+    }).join('');
+  } else if (!allDay.length) {
+    $('#hl').innerHTML = emptyState(IC.wallet, 'Belum Ada Transaksi', 'Belum ada transaksi pada tanggal ini. Pilih tanggal lain atau tambah via Booking.');
+  } else {
+    const isPay = txFilter === 'cash' || txFilter === 'tf';
+    const label = txFilter === 'cash' ? 'Cash' : txFilter === 'tf' ? 'TF' : txFilter;
+    const desc = isPay
+      ? `Tidak ada transaksi dengan metode ${label} pada tanggal ini.`
+      : `Tidak ada transaksi untuk terapis ${label} pada tanggal ini.`;
+    $('#hl').innerHTML = emptyState(IC.wallet, `Belum Ada Transaksi ${label}`, desc);
+  }
+}
+
+function renderActive() {
+  updateHeader();
+  if (activePage === 'home') home();
+  else if (activePage === 'booking') preview();
+  else if (activePage === 'selesai') konf();
+  else if (activePage === 'cust') cust();
+  else if (activePage === 'hist') hist();
+}
+
+function go(p, opts = {}) {
+  clearTimeout(toastT);
+  closeFilterMenus();
+  const t = $('#ts');
+  if (t) { t.classList.remove('on'); t.style.pointerEvents = 'none'; }
+  activePage = p;
+  $$('.pg').forEach(s => s.classList.toggle('on', s.id === 'p-' + p));
+  $$('.bottom-navigation button').forEach(b => b.classList.toggle('on', b.dataset.go === p));
+  document.body.classList.toggle('flow', p === 'booking' || p === 'selesai');
+  document.documentElement.classList.toggle('home', p === 'home');
+  document.documentElement.classList.toggle('locked', p === 'home' || p === 'cust' || p === 'hist');
+  if (p === 'hist' && !opts.keepDate) sel = null;
+  try { scrollTo(0, 0); } catch (e) {}
+  renderActive();
+}
+
+function renderDetailSheet(name, badgeHtml, visits, sum, txs) {
+  const t = txs.slice().sort((a, b) => b.ts - a.ts);
+  $('#shb').innerHTML =
+    `<div class="sheet-handle" aria-hidden="true"></div>` +
+    `<div class="shh"><div class="shh-main">${av(name)}<div class="shh-tx"><h2 id="shn">${esc(name)}</h2>${badgeHtml}</div></div><div class="sh-hdr-btns"><button type="button" class="x" data-x aria-label="Tutup">✕</button></div></div>` +
+    `<div class="sh-tiles"><div class="sh-tile"><small>Kunjungan</small><strong>${visits}</strong></div><div class="sh-tile"><small>Total Transaksi</small><strong>${rp(sum)}</strong></div></div>` +
+    `<div class="sec-head"><h2 class="sec-title">Riwayat Transaksi</h2></div>` +
+    `<div class="list">${t.length
+      ? t.map(x => `<div class="transaction-item"><span class="item-tx"><b>${fdt(x.date, { day: 'numeric', month: 'short', year: 'numeric' })}</b><small>No. ${x.no} · ${x.pay === 'tf' ? 'Transfer' : 'Cash'}</small></span><b class="tx-amt">${rp(x.amt)}</b></div>`).join('')
+      : emptyState(IC.wallet, 'Belum Ada Transaksi', 'Belum ada transaksi selesai untuk pelanggan ini.')}</div>`;
+  $('#ov').hidden = false;
+}
+
+function sheet(n) {
+  const c = custs().find(x => key(x.name) === key(n));
+  if (!c) return;
+  renderDetailSheet(c.name, typeChip(c.type), c.v, c.sum, c.t);
+}
+
+function therapistCustomerOrder(booking, allBookings = db.b) {
+  const tp = safeTerapis(booking && booking.terapis) || DEFAULT_TP;
+  const seen = new Set();
+  const list = (allBookings || [])
+    .filter(x => {
+      if (!x || !x.done || x.date !== booking.date) return false;
+      const xtp = safeTerapis(x.terapis) || DEFAULT_TP;
+      if (xtp !== tp) return false;
+      if (x.id) {
+        if (seen.has(x.id)) return false;
+        seen.add(x.id);
+      }
+      return true;
+    })
+    .sort((a, b) => (a.cno || 0) - (b.cno || 0) || (a.ts || 0) - (b.ts || 0) || String(a.id).localeCompare(String(b.id)));
+  const idx = list.findIndex(x => x.id === booking.id);
+  const order = idx >= 0 ? idx + 1 : list.length + 1;
+  return { order, terapis: tp };
+}
+
+function openTxDetailSheet(b, tx, fromPage) {
+  const name = (tx && tx.name) || (b && b.name) || 'Pelanggan';
+  const tp = tx ? txTerapis(tx, db.b) : (safeTerapis(b && b.terapis) || DEFAULT_TP);
+  const totalAmt = tx ? tx.amt : 0;
+  const payLabel = tx ? (tx.pay === 'tf' ? 'Transfer' : 'Cash') : '-';
+  const ordNum = b ? therapistCustomerOrder(b, db.b).order : (tx ? tx.no : 0);
+  const badgeNo = b
+    ? ((ord(db.b.filter(x => x.date === b.date)).findIndex(x => x.id === b.id) + 1) || ordNum)
+    : (tx ? tx.no : 1);
+  const editPillBtn = tx
+    ? `<button type="button" class="sh-edit-pill" data-edit-tx="${esc(tx.id)}" data-from="${esc(fromPage)}" aria-label="Edit Transaksi">${IC.pencil}<span>Edit</span></button>`
+    : '';
+
+  $('#shb').innerHTML =
+    `<div class="sheet-handle" aria-hidden="true"></div>` +
+    `<div class="shh shh-done">` +
+      `<i class="num-badge">${badgeNo}</i>` +
+      `<h2 id="shn">${esc(name)}</h2>` +
+      `<div class="sh-hdr-btns">${editPillBtn}<button type="button" class="x" data-x aria-label="Tutup">✕</button></div>` +
+    `</div>` +
+    `<div class="sh-tiles">` +
+      `<div class="sh-tile with-icon">` +
+        `<i class="sh-tile-icon" aria-hidden="true">${IC.user}</i>` +
+        `<div class="sh-tile-tx"><small>${b ? 'Pelanggan ke' : 'No. Transaksi'}</small><strong>${ordNum}</strong><span>${esc(tp)}</span></div>` +
+      `</div>` +
+      `<div class="sh-tile with-icon">` +
+        `<i class="sh-tile-icon" aria-hidden="true">${IC.wallet}</i>` +
+        `<div class="sh-tile-tx"><small>Pembayaran</small><strong>${rp(totalAmt)}</strong><span>${payLabel}</span></div>` +
+      `</div>` +
+    `</div>`;
+  $('#ov').hidden = false;
+}
+
+function bookingSheet(id) {
+  const b = db.b.find(x => x.id === id && x.done);
+  if (!b) return;
+  openTxDetailSheet(b, findTxForBooking(b), 'home');
+}
+
+function txSheet(id) {
+  const tx = db.t.find(x => x.id === id);
+  if (!tx) return;
+  openTxDetailSheet(findBookingForTx(tx), tx, 'hist');
+}
+
+function openEditTx(txId, fromPage) {
+  const tx = db.t.find(x => x.id === txId);
+  if (!tx) return;
+  const b = findBookingForTx(tx);
+  $('#ov').hidden = true;
+  resetForms();
+  returnPage = fromPage || 'home';
+  editTxId = tx.id;
+  cur = b ? b.id : null;
+  S.pay = tx.pay === 'tf' ? 'tf' : 'cash';
+  S.ct = tx.ct === 'tele' ? 'tele' : 'wa';
+  S.etp = txTerapis(tx, db.b);
+  $('#am').value = String(tx.amt);
+  $('#edate').value = tx.date;
+  $$('.seg').forEach(setSeg);
+  go('selesai', { keepDate: true });
+}
+
+function disarm() {
+  clearTimeout(cxT);
+  const x = $('#cx');
+  x.classList.remove('arm');
+  x.textContent = editTxId ? 'Hapus' : 'Cancel';
+}
+
+function resetForms() {
+  ['nm', 'inf', 'am', 'edate'].forEach(i => { $('#' + i).value = ''; });
+  infoTags = [];
+  btManual = false;
+  cur = null;
+  editTxId = null;
+  disarm();
+  Object.assign(S, { bt: 'baru', ar: 'OTW', tp: '', etp: '', pay: 'cash', ct: 'wa' });
+  $('#yd').checked = false;
+  $$('.seg').forEach(setSeg);
+  preview();
+}
+
+// ===== 7. EKSPOR & IMPOR CSV =====
+const csvSafe = v => {
+  const s = String(v == null ? '' : v);
+  return /^[=+\-@]/.test(s) ? "'" + s : s;
+};
+const csvUnsafe = v => String(v || '').replace(/^'(?=[=+\-@])/, '');
+const csvCell = v => {
+  const s = String(v == null ? '' : v);
+  return /[",;\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+};
+
+function toCSV() {
+  const rows = [CSV_COLS];
+  db.b.forEach(x => rows.push([
+    'booking', x.id, x.date, tm(x.ts), csvSafe(x.name), x.type, normStatus(x.arrival),
+    csvSafe(x.info || ''), '', '', '', '', x.done ? 'ya' : 'tidak', x.cno || '', x.ts,
+    x.terapis || '', x.origTs || x.ts, ''
+  ]));
+  db.t.forEach(x => rows.push([
+    'transaksi', x.id, x.date, tm(x.ts), csvSafe(x.name), '', '', '',
+    x.no, x.amt, x.pay, x.ct, '', '', x.ts, txTerapis(x, db.b), '', x.bid || ''
+  ]));
+  return '\ufeff' + rows.map(r => r.map(csvCell).join(',')).join('\r\n') + '\r\n';
+}
+
+function detectDelimiter(text) {
+  const firstLine = (String(text || '').split(/\r?\n/)[0]) || '';
+  const commas = (firstLine.match(/,/g) || []).length;
+  const semis = (firstLine.match(/;/g) || []).length;
+  return semis > commas ? ';' : ',';
+}
+
+function parseCSV(text) {
+  const delim = detectDelimiter(text);
+  const rows = [];
+  let row = [], cell = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"') {
+        if (text[i + 1] === '"') { cell += '"'; i++; }
+        else q = false;
+      } else {
+        cell += c;
+      }
+    } else if (c === '"') {
+      q = true;
+    } else if (c === delim) {
+      row.push(cell);
+      cell = '';
+    } else if (c === '\n' || c === '\r') {
+      if (c === '\r' && text[i + 1] === '\n') i++;
+      row.push(cell);
+      cell = '';
+      rows.push(row);
+      row = [];
+    } else {
+      cell += c;
+    }
+  }
+  if (cell !== '' || row.length) {
+    row.push(cell);
+    rows.push(row);
+  }
+  return rows.filter(r => r.some(v => v.trim() !== ''));
+}
+
+function normCsvDate(s) {
+  const t = String(s || '').trim();
+  if (isValidDate(t)) return t;
+  const m = /^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/.exec(t);
+  if (m) {
+    const cand = `${m[3]}-${pad(Number(m[2]))}-${pad(Number(m[1]))}`;
+    if (isValidDate(cand)) return cand;
+  }
+  return '';
+}
+
+function importCSV(text) {
+  const rows = parseCSV(String(text || '').replace(/^\ufeff/, ''));
+  const head = (rows.shift() || []).map(h => h.trim().toLowerCase());
+  if (!head.includes('tipe') || !head.includes('id')) return null;
+
+  const ids = new Set([...db.b, ...db.t].map(x => x.id));
+  const posInt = n => { const v = Math.floor(+n); return isFinite(v) && v > 0 ? v : 0; };
+  let nb = 0, nt = 0, skip = 0;
+
+  rows.forEach(r => {
+    const o = {};
+    head.forEach((h, i) => { o[h] = (r[i] || '').trim(); });
+    const tgl = normCsvDate(o.tanggal);
+    const ts = posInt(o.ts) || (tgl ? tsOfDay(tgl, 12, 0, 0) : 0);
+    const name = normName(csvUnsafe(o.nama)).slice(0, 60);
+    const rawId = o.id;
+    let id = /^[A-Za-z0-9_-]{4,32}$/.test(rawId) ? rawId : '';
+    if (id && ids.has(id)) { skip++; return; }
+    if (!id) { do { id = uid(); } while (ids.has(id)); }
+    if (!tgl || !ts || !name) { skip++; return; }
+
+    if (o.tipe === 'booking') {
+      const jenisOk = o.jenis === 'baru' || o.jenis === 'lama';
+      const st = normStatus(o.status);
+      const stOk = ST_LIST.includes(st);
+      const selOk = o.selesai === 'ya' || o.selesai === 'tidak' || o.selesai === '';
+      const tpOk = o.terapis === '' || hasOwn(TERAPIS, o.terapis);
+      if (!jenisOk || !stOk || !selOk || !tpOk) { skip++; return; }
+      const item = {
+        id,
+        name,
+        type: o.jenis,
+        arrival: st,
+        terapis: o.terapis || DEFAULT_TP,
+        info: csvUnsafe(o.info).slice(0, 300),
+        date: tgl,
+        ts,
+        origTs: posInt(o.orig_ts) || ts,
+        done: o.selesai === 'ya'
+      };
+      const cno = posInt(o.urutan_selesai);
+      if (cno) item.cno = cno;
+      db.b.push(item);
+      markPending('b', id);
+      nb++;
+    } else if (o.tipe === 'transaksi') {
+      const no = posInt(o.nomor);
+      const amt = posInt(o.nominal_ribuan);
+      const payOk = o.metode === 'cash' || o.metode === 'tf';
+      const ctOk = o.kontak === 'wa' || o.kontak === 'tele';
+      const tpOk = o.terapis === '' || hasOwn(TERAPIS, o.terapis);
+      if (!no || !amt || !payOk || !ctOk || !tpOk) { skip++; return; }
+      const item = { id, no, name, amt, pay: o.metode, ct: o.kontak, date: tgl, ts };
+      if (o.terapis) item.terapis = o.terapis;
+      if (o.booking_id) item.bid = o.booking_id;
+      db.t.push(item);
+      markPending('t', id);
+      nt++;
+    } else {
+      skip++;
+      return;
+    }
+    ids.add(id);
+  });
+
+  if (nb > 0 || nt > 0) save();
+  return { nb, nt, skip };
+}
+
+// ===== 8. EVENT & INISIALISASI =====
+$$('.seg').forEach(g => g.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b || b.disabled) return;
+  if (g.dataset.k === 'bt') btManual = true;
+  S[g.dataset.k] = b.dataset.v;
+  setSeg(g);
+  preview();
+}));
+
+document.addEventListener('click', e => {
+  const target = e.target && e.target.closest ? e.target : (e.target && e.target.parentElement);
+  if (!target || !target.closest) return;
+
+  // Tutup dropdown filter bila klik di luar
+  if (!target.closest('.tx-flt-wrap')) closeFilterMenus();
+
+  const t = target.closest('[data-go],[data-n],[data-b],[data-bd],[data-tx],[data-edit-tx],[data-txf],[data-cf]');
+  if (!t) return;
+  if (t.dataset.cf) {
+    custFilter = t.dataset.cf;
+    closeFilterMenus();
+    cust();
+    return;
+  }
+  if (t.dataset.txf) {
+    txFilter = t.dataset.txf;
+    closeFilterMenus();
+    hist();
+    return;
+  }
+  if (t.dataset.go) {
+    if (t.dataset.go === 'booking') resetForms();
+    returnPage = 'home';
+    return go(t.dataset.go);
+  }
+  if (t.dataset.editTx) return openEditTx(t.dataset.editTx, t.dataset.from);
+  if (t.dataset.bd) return bookingSheet(t.dataset.bd);
+  if (t.dataset.tx) return txSheet(t.dataset.tx);
+  if (t.dataset.b) {
+    const targetB = db.b.find(x => x.id === t.dataset.b && !x.done);
+    if (!targetB) return;
+    resetForms();
+    returnPage = 'home';
+    cur = targetB.id;
+    go('selesai');
+    $('#am').focus();
+    return;
+  }
+  if (t.closest('#cl')) sheet(t.dataset.n);
+});
+
+function bindFilterToggle(btnId, menuId) {
+  const btn = $('#' + btnId);
+  if (!btn) return;
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    const menu = $('#' + menuId);
+    const willOpen = menu.hidden;
+    closeFilterMenus();
+    menu.hidden = !willOpen;
+    btn.setAttribute('aria-expanded', String(willOpen));
+  });
+}
+bindFilterToggle('tx-flt-btn', 'tx-flt-menu');
+bindFilterToggle('cust-flt-btn', 'cust-flt-menu');
+
+$('#ov').addEventListener('click', e => {
+  if (e.target.id === 'ov' || e.target.closest('[data-x]')) $('#ov').hidden = true;
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeFilterMenus();
+    if (!$('#ov').hidden) $('#ov').hidden = true;
+  }
+});
+
+$('#nm').addEventListener('input', nameHint);
+$('#yd').addEventListener('change', preview);
+$('#edate').addEventListener('change', preview);
+$('#infbox').addEventListener('click', e => {
+  const rm = e.target.closest('[data-rm]');
+  if (rm) {
+    removeInfoTag(+rm.dataset.rm);
+    $('#inf').focus();
+    return;
+  }
+  if (e.target.id !== 'inf') $('#inf').focus();
+});
+$('#inf').addEventListener('input', e => {
+  if (e.target.value.includes(',')) {
+    const parts = e.target.value.split(',');
+    const tail = parts.pop();
+    addInfoTag(parts.join(','));
+    e.target.value = tail.trimStart();
+  }
+  preview();
+});
+$('#inf').addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ',') {
+    const val = $('#inf').value.trim();
+    if (val) {
+      e.preventDefault();
+      addInfoTag(val);
+      $('#inf').value = '';
+      preview();
+    } else if (e.key === ',') {
+      e.preventDefault();
+    }
+  } else if (e.key === 'Backspace' && !$('#inf').value && infoTags.length) {
+    infoTags.pop();
+    preview();
+  }
+});
+$('#qi').addEventListener('click', e => {
+  const b = e.target.closest('[data-q]');
+  if (!b) return;
+  const typed = $('#inf').value.trim();
+  if (typed) {
+    addInfoTag(typed);
+    $('#inf').value = '';
+  }
+  addInfoTag(QI[b.dataset.q]);
+  preview();
+});
+$('#am').addEventListener('input', e => {
+  e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6);
+  preview();
+});
+$('#q').addEventListener('input', cust);
+
+$('#bk').onclick = () => {
+  const target = returnPage;
+  resetForms();
+  returnPage = 'home';
+  go(target, { keepDate: target === 'hist' });
+};
+$('#dprev').onclick = () => { sel = addD(SD(), -1); hist(); };
+$('#dnext').onclick = () => { const n = addD(SD(), 1); sel = n >= TD() ? null : n; hist(); };
+$('#pd').addEventListener('change', e => {
+  const v = e.target.value;
+  if (v && isValidDate(v)) sel = v >= TD() ? null : v;
+  hist();
+});
+$('#pd').addEventListener('click', e => {
+  if (typeof matchMedia === 'function' && matchMedia('(pointer:fine)').matches) try { e.target.showPicker(); } catch (err) {}
+});
+
+$('#bs').onclick = () => {
+  const name = normName($('#nm').value);
+  const info = getInfoText().slice(0, 300);
+  const tp = safeTerapis(S.tp);
+  if (!name || !info || !tp) {
+    toast('Lengkapi Nama JJ, Informasi Tambahan, dan Terapis dulu');
+    return;
+  }
+  const msg = bmsg();
+  const now = Date.now();
+  const id = uid();
+  db.b.push({
+    id,
+    name,
+    type: S.bt,
+    arrival: S.ar,
+    terapis: tp,
+    info,
+    date: TD(),
+    ts: now,
+    origTs: now
+  });
+  markPending('b', id);
+  save();
+  resetForms();
+  go('home');
+  toast('Booking tersimpan', openWA(msg, tp));
+};
+
+$('#cs').onclick = () => {
+  const amt = Math.floor(+$('#am').value);
+  if (amt < 100) return;
+
+  if (editTxId) {
+    const tx = TX();
+    const b = B() || (tx ? findBookingForTx(tx) : null);
+    const tp = safeTerapis(S.etp);
+    const ed = $('#edate').value;
+    if (!tx || !tp || !isValidDate(ed) || ed > TD()) {
+      toast('Periksa terapis, nominal, dan tanggal transaksi');
+      return;
+    }
+    const dateChanged = ed !== tx.date;
+    const newNo = dateChanged ? nextNo(ed) : tx.no;
+    const newTs = dateChanged ? (ed === TD() ? Date.now() : yesterdayTs(ed)) : tx.ts;
+
+    tx.amt = amt;
+    tx.pay = S.pay;
+    tx.ct = S.ct;
+    tx.terapis = tp;
+    tx.date = ed;
+    tx.no = newNo;
+    tx.ts = newTs;
+    if (b) {
+      tx.bid = b.id;
+      b.terapis = tp;
+      b.cno = newNo;
+      if (dateChanged) {
+        if (!b.origTs) b.origTs = b.ts;
+        b.date = ed;
+        b.ts = newTs;
+      }
+      markPending('b', b.id);
+    }
+    markPending('t', tx.id);
+    const msg = buildConfirmMsg(tx.no, tx.name, tx.amt, tx.pay, tx.ct);
+    const back = returnPage;
+    if (back === 'hist' && dateChanged) sel = ed >= TD() ? null : ed;
+    save();
+    resetForms();
+    returnPage = 'home';
+    go(back, { keepDate: back === 'hist' });
+    const url = `https://wa.me/${wa62(TERAPIS[tp])}?text=${encodeURIComponent(msg)}`;
+    toast('Perubahan transaksi disimpan', url);
+    return;
+  }
+
+  const b = B();
+  if (!b) return;
+  const pv = $('#yd').checked;
+  const d = pv ? addD(TD(), -1) : b.date;
+  const t = pv ? yesterdayTs(d) : Date.now();
+  const msg = cmsg();
+  const no = nextNo(d);
+  const tp = safeTerapis(b.terapis) || DEFAULT_TP;
+  const txId = uid();
+
+  b.done = true;
+  b.cno = no;
+  if (pv) {
+    if (!b.origTs) b.origTs = b.ts;
+    b.date = d;
+    b.ts = t;
+  }
+  db.t.push({
+    id: txId, no, name: b.name, amt, pay: S.pay, ct: S.ct, date: d, ts: t, terapis: tp, bid: b.id
+  });
+  markPending('b', b.id);
+  markPending('t', txId);
+  save();
+  resetForms();
+  go('home');
+  toast('Transaksi No. ' + no + ' tersimpan', openWA(msg, tp));
+};
+
+$('#cx').onclick = () => {
+  const x = $('#cx');
+  const isEdit = Boolean(editTxId);
+  if (!x.classList.contains('arm')) {
+    x.classList.add('arm');
+    x.textContent = isEdit ? 'Yakin Hapus?' : 'Yakin Cancel?';
+    cxT = setTimeout(disarm, 3000);
+    return;
+  }
+  if (isEdit) {
+    const tx = TX();
+    const b = B() || (tx ? findBookingForTx(tx) : null);
+    if (tx) {
+      markDeleted('t', tx.id);
+      db.t = db.t.filter(y => y.id !== tx.id);
+    }
+    if (b) {
+      markDeleted('b', b.id);
+      db.b = db.b.filter(y => y.id !== b.id);
+      // Hapus juga jika ada transaksi duplikat yang terhubung ke booking yang sama
+      db.t.filter(y => y.bid === b.id).forEach(y => markDeleted('t', y.id));
+      db.t = db.t.filter(y => y.bid !== b.id);
+    }
+    const back = returnPage;
+    save();
+    resetForms();
+    returnPage = 'home';
+    go(back, { keepDate: back === 'hist' });
+    toast(b ? 'Data booking dan transaksi dihapus' : 'Transaksi dihapus');
+    return;
+  }
+  if (cur) {
+    markDeleted('b', cur);
+    db.b = db.b.filter(y => y.id !== cur);
+    save();
+  }
+  resetForms();
+  go('home');
+  toast('Booking dihapus dari daftar');
+};
+
+let lastExportUrl = '';
+let lastExportCsv = '';
+let lastExportName = '';
+let lastExportTimer = null;
+
+function revokeExportUrl() {
+  clearTimeout(lastExportTimer);
+  if (lastExportUrl && lastExportUrl.startsWith('blob:')) {
+    try { URL.revokeObjectURL(lastExportUrl); } catch (e) {}
+  }
+  lastExportUrl = '';
+}
+
+function triggerDownload(url, filename) {
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.rel = 'noopener';
+  a.style.display = 'none';
+  document.body.append(a);
+  a.click();
+  setTimeout(() => { try { a.remove(); } catch (e) {} }, 1500);
+}
+
+function canShareCsv(csv, filename) {
+  try {
+    if (typeof navigator === 'undefined' || typeof navigator.share !== 'function' || typeof File !== 'function') return false;
+    const f = new File([csv], filename, { type: 'text/csv;charset=utf-8' });
+    return typeof navigator.canShare !== 'function' || navigator.canShare({ files: [f] });
+  } catch (e) {
+    return false;
+  }
+}
+
+function copyCsvText(text) {
+  if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    return navigator.clipboard.writeText(text).then(() => true, () => fallbackCopy(text));
+  }
+  return Promise.resolve(fallbackCopy(text));
+}
+
+function fallbackCopy(text) {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    ta.style.left = '-9999px';
+    document.body.append(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  } catch (e) {
+    return false;
+  }
+}
+
+function openExportSheet(csv, filename, url) {
+  const shareOk = canShareCsv(csv, filename);
+  const secondaryBtns = shareOk
+    ? `<div class="two eq" style="margin-top:10px"><button type="button" class="cta ghost" id="dx-share">Bagikan</button><button type="button" class="cta ghost" id="dx-copy">Salin CSV</button></div>`
+    : `<button type="button" class="cta ghost" id="dx-copy" style="margin-top:10px">Salin CSV</button>`;
+
+  $('#shb').innerHTML =
+    `<div class="sheet-handle" aria-hidden="true"></div>` +
+    `<div class="shh shh-done">` +
+      `<i class="num-badge" style="grid-column:1">CSV</i>` +
+      `<h2 id="shn">Ekspor Data</h2>` +
+      `<div class="sh-hdr-btns"><button type="button" class="x" data-x aria-label="Tutup">✕</button></div>` +
+    `</div>` +
+    `<div class="app-card" style="margin-bottom:14px;padding:12px 14px">` +
+      `<div style="font-size:12px;color:var(--text-muted);font-weight:600">Nama File</div>` +
+      `<div style="margin-top:2px;font-size:14px;font-weight:700;word-break:break-all">${esc(filename)}</div>` +
+      `<div style="margin-top:6px;font-size:12px;color:var(--text-muted)">Jika file tidak terunduh otomatis, tekan Unduh CSV, Bagikan, atau Salin CSV.</div>` +
+    `</div>` +
+    `<a class="cta" id="dx-link" href="${esc(url)}" download="${esc(filename)}" rel="noopener">Unduh CSV</a>` +
+    secondaryBtns;
+  $('#ov').hidden = false;
+
+  const copyBtn = $('#dx-copy');
+  if (copyBtn) {
+    copyBtn.onclick = () => {
+      copyCsvText(lastExportCsv).then(ok => {
+        toast(ok ? 'Teks CSV disalin ke clipboard' : 'Gagal menyalin, coba tekan Unduh CSV');
+      });
+    };
+  }
+  const shareBtn = $('#dx-share');
+  if (shareBtn) {
+    shareBtn.onclick = () => {
+      try {
+        const f = new File([lastExportCsv], lastExportName, { type: 'text/csv;charset=utf-8' });
+        navigator.share({ files: [f], title: lastExportName }).catch(() => {});
+      } catch (e) {
+        toast('Fitur bagikan tidak tersedia');
+      }
+    };
+  }
+}
+
+$('#dx').onclick = () => {
+  try {
+    const csv = toCSV();
+    const filename = 'awanly-data-' + TD() + '.csv';
+    revokeExportUrl();
+    lastExportCsv = csv;
+    lastExportName = filename;
+
+    let url = '';
+    try {
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+      url = URL.createObjectURL(blob);
+    } catch (e) {
+      url = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+    }
+    lastExportUrl = url;
+    if (url.startsWith('blob:')) {
+      lastExportTimer = setTimeout(revokeExportUrl, 60000);
+    }
+
+    // Coba unduh otomatis dulu, lalu tampilkan opsi cadangan untuk iframe/mobile WebView
+    triggerDownload(url, filename);
+    openExportSheet(csv, filename, url);
+  } catch (e) {
+    toast('Ekspor gagal, coba lagi');
+  }
+};
+
+$('#di').onclick = () => $('#dfile').click();
+$('#dfile').addEventListener('change', e => {
+  const f = e.target.files[0];
+  e.target.value = '';
+  if (!f) return;
+  if (f.size > 2e6) {
+    $('#dmsg').textContent = 'File terlalu besar, maksimal 2 MB';
+    return;
+  }
+  const r = new FileReader();
+  r.onload = () => {
+    const res = importCSV(String(r.result));
+    $('#dmsg').textContent = res
+      ? `${res.nb} booking dan ${res.nt} transaksi ditambahkan, ${res.skip} dilewati`
+      : 'Format file tidak dikenali';
+    renderActive();
+  };
+  r.readAsText(f);
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) {
+    if (!GS) {
+      const rolled = rolloverBookings();
+      if (rolled.length) {
+        rolled.forEach(id => markPending('b', id));
+        save();
+      }
+    }
+    renderActive();
+    loadServer(false);
+    scheduleMidnightRollover();
+  }
+});
+$('#st').onclick = () => loadServer(true);
+
+// Inisialisasi: pastikan class layout Beranda terpasang (aman dari HtmlService)
+document.documentElement.classList.add('home', 'locked');
+renderTherapistPickers();
+if (!GS) {
+  const rolled = rolloverBookings();
+  if (rolled.length) {
+    rolled.forEach(id => markPending('b', id));
+    saveLS(KEY, db);
+  }
+}
+renderActive();
+loadServer(false);
+scheduleMidnightRollover();
+</script>
+</body>
+</html>
