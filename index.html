@@ -172,6 +172,8 @@ button.hdr-pill:active{background:var(--card-2)}
 .hdr-pill.sync svg,.hdr-pill.load svg{stroke:var(--amber-ink)}
 .hdr-pill.err{border-color:rgba(244,113,116,.55);color:var(--red-ink)}
 .hdr-pill.err svg{stroke:var(--red-ink)}
+.hdr-pill.ok{border-color:rgba(34,197,94,.45);color:#16a34a}
+.hdr-pill.ok svg{stroke:#16a34a}
 
 /* Compact date stepper in Pendapatan header: < [cal] 28 Des 2026 > */
 .hdr-date-nav{
@@ -2026,8 +2028,18 @@ async function apiRequest(method, payload) {
 function setStatus(s) {
   const e = $('#st');
   if (!e) return;
-  e.className = 'hdr-pill' + (s && s !== 'ok' && s !== 'lokal' ? ' ' + s : '');
-  if (s === 'err') toast('Gagal tersambung ke Google Sheets. Ketuk tanggal untuk mengulang');
+  const labels = {
+    load: 'Memeriksa...',
+    sync: 'Menyinkronkan...',
+    ok: 'Terhubung',
+    err: 'Tidak terhubung',
+    lokal: 'Mode lokal'
+  };
+  e.className = 'hdr-pill' + (s && s !== 'ok' && s !== 'lokal' ? ' ' + s : (s === 'ok' ? ' ok' : ''));
+  const label = $('#st-txt');
+  if (label) label.textContent = labels[s] || 'Cek koneksi';
+  e.title = 'Status Google Sheets: ' + (labels[s] || s || 'Belum diketahui') + '. Klik untuk periksa ulang.';
+  if (s === 'err') toast('Gagal tersambung ke Google Sheets. Data masih tersimpan di perangkat ini. Ketuk status untuk mencoba lagi.');
 }
 
 function save() {
@@ -2271,7 +2283,7 @@ function closeFilterMenus() {
 }
 
 function updateHeader() {
-  $('#st-txt').textContent = fdt(TD(), { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+  // Label #st-txt dipakai untuk menampilkan status koneksi Google Sheets.
   const titleEl = $('#hdr-title');
   if (titleEl) {
     if (activePage === 'selesai') titleEl.textContent = editTxId ? 'Edit Transaksi' : 'Konfirmasi';
@@ -3247,7 +3259,7 @@ $('#dfile').addEventListener('change', e => {
 
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) {
-    if (!GS) {
+    if (typeof GS === 'undefined' || !GS) {
       const rolled = rolloverBookings();
       if (rolled.length) {
         rolled.forEach(id => markPending('b', id));
@@ -3264,7 +3276,7 @@ $('#st').onclick = () => loadServer(true);
 // Inisialisasi: pastikan class layout Beranda terpasang (aman dari HtmlService)
 document.documentElement.classList.add('home', 'locked');
 renderTherapistPickers();
-if (!GS) {
+if (typeof GS === 'undefined' || !GS) {
   const rolled = rolloverBookings();
   if (rolled.length) {
     rolled.forEach(id => markPending('b', id));
