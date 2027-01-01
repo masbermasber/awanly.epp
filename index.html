@@ -2,7 +2,7 @@
 <html lang="id" class="home locked">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0F0E15">
 <meta name="application-name" content="Awanly Entertain">
 <meta name="mobile-web-app-capable" content="yes">
@@ -64,6 +64,7 @@ html{
   width:100%;
   max-width:100%;
   overflow-x:hidden;
+  touch-action:pan-x pan-y;
   scroll-padding-top:env(safe-area-inset-top,0px);
   background:var(--bg);
 }
@@ -1344,7 +1345,7 @@ body.flow .toast.on{transform:translate(-50%,0)}
   <div class="hdr-right">
     <!-- Pill Tanggal (Beranda & Data) -->
     <button type="button" class="hdr-pill" id="st" aria-live="polite" title="Ketuk untuk Muat Ulang">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5" stroke-width="5"/></svg>
       <span id="st-txt"></span>
     </button>
     <!-- Pill Jumlah Pelanggan (Pelanggan) -->
@@ -1560,7 +1561,7 @@ body.flow .toast.on{transform:translate(-50%,0)}
       <div class="data-hero-tx">
         <small>Penyimpanan Lokal</small>
         <h2>Cadangkan &amp; Pulihkan Data</h2>
-        <p>Seluruh data tersimpan di perangkat</p>
+        <p>Versi 1.1</p>
       </div>
       <span class="summary-pill"><i class="dot" aria-hidden="true"></i>CSV</span>
     </div>
@@ -1959,7 +1960,7 @@ function custs() {
         sum: c.t.reduce((s, x) => s + x.amt, 0)
       };
     })
-    .sort((a, b) => b.last - a.last);
+    .sort((a, b) => a.name.localeCompare(b.name, 'id', { sensitivity: 'base' }));
 }
 
 function buildBookingMsg(name, arrival, type, info) {
@@ -2412,7 +2413,7 @@ function home() {
         `<span class="bk-st">${badge}</span>` +
       `</button>`;
     }).reverse().join('')
-    : emptyState(IC.calPlus, 'Belum Ada Booking', 'Ketuk tombol Booking di bawah untuk menambahkan jadwal hari ini.');
+    : emptyState(IC.calPlus, 'Belum Ada Booking', 'Belum ada daftar booking hari ini.');
 }
 
 function konf() {
@@ -2508,7 +2509,7 @@ function hist() {
       `</button>`;
     }).join('');
   } else if (!allDay.length) {
-    $('#hl').innerHTML = emptyState(IC.wallet, 'Belum Ada Transaksi', 'Belum ada transaksi pada tanggal ini. Pilih tanggal lain atau tambah via Booking.');
+    $('#hl').innerHTML = emptyState(IC.wallet, 'Belum Ada Transaksi', 'Belum ada transaksi pada tanggal ini.');
   } else {
     const isPay = txFilter === 'cash' || txFilter === 'tf';
     const label = txFilter === 'cash' ? 'Cash' : txFilter === 'tf' ? 'TF' : txFilter;
@@ -2952,6 +2953,19 @@ $('#bk').onclick = () => {
 };
 $('#dprev').onclick = () => { sel = addD(SD(), -1); hist(); };
 $('#dnext').onclick = () => { const n = addD(SD(), 1); sel = n >= TD() ? null : n; hist(); };
+// Swipe di Pendapatan: kiri = tanggal sebelumnya, kanan = berikutnya (tombol nonaktif di hari ini).
+let swipeStart = null;
+$('#p-hist').addEventListener('touchstart', e => {
+  swipeStart = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+}, { passive: true });
+$('#p-hist').addEventListener('touchend', e => {
+  if (!swipeStart || e.touches.length) return;
+  const dx = e.changedTouches[0].clientX - swipeStart.x;
+  const dy = e.changedTouches[0].clientY - swipeStart.y;
+  swipeStart = null;
+  if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+  $(dx < 0 ? '#dprev' : '#dnext').click();
+}, { passive: true });
 $('#pd').addEventListener('change', e => {
   const v = e.target.value;
   if (v && isValidDate(v)) sel = v >= TD() ? null : v;
@@ -3272,6 +3286,9 @@ document.addEventListener('visibilitychange', () => {
   }
 });
 $('#st').onclick = () => loadServer(true);
+
+// iOS mengabaikan user-scalable=no, jadi gestur cubit dicegah di sini.
+document.addEventListener('gesturestart', e => e.preventDefault(), { passive: false });
 
 // Inisialisasi: pastikan class layout Beranda terpasang (aman dari HtmlService)
 document.documentElement.classList.add('home', 'locked');
