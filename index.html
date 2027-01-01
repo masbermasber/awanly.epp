@@ -1960,7 +1960,7 @@ function custs() {
         sum: c.t.reduce((s, x) => s + x.amt, 0)
       };
     })
-    .sort((a, b) => a.name.localeCompare(b.name, 'id', { sensitivity: 'base' }));
+    .sort((a, b) => /^\s*\d/.test(a.name) - /^\s*\d/.test(b.name) || a.name.localeCompare(b.name, 'id', { sensitivity: 'base', numeric: true }));
 }
 
 function buildBookingMsg(name, arrival, type, info) {
@@ -2455,7 +2455,7 @@ function cust() {
   });
   const filtered = byFilter.filter(c => key(c.name).includes(q));
   renderCustFilterMenu();
-  $('#cc').textContent = all.length + ' Pelanggan';
+  $('#cc').textContent = filtered.length + ' Pelanggan';
 
   if (filtered.length) {
     $('#cl').innerHTML = filtered.map(c =>
@@ -2953,7 +2953,7 @@ $('#bk').onclick = () => {
 };
 $('#dprev').onclick = () => { sel = addD(SD(), -1); hist(); };
 $('#dnext').onclick = () => { const n = addD(SD(), 1); sel = n >= TD() ? null : n; hist(); };
-// Swipe di Pendapatan: kiri = tanggal sebelumnya, kanan = berikutnya (tombol nonaktif di hari ini).
+// Swipe di Pendapatan: kiri = tanggal berikutnya, kanan = sebelumnya (tombol nonaktif di hari ini).
 let swipeStart = null;
 $('#p-hist').addEventListener('touchstart', e => {
   swipeStart = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
@@ -2964,7 +2964,7 @@ $('#p-hist').addEventListener('touchend', e => {
   const dy = e.changedTouches[0].clientY - swipeStart.y;
   swipeStart = null;
   if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-  $(dx < 0 ? '#dprev' : '#dnext').click();
+  $(dx < 0 ? '#dnext' : '#dprev').click();
 }, { passive: true });
 $('#pd').addEventListener('change', e => {
   const v = e.target.value;
