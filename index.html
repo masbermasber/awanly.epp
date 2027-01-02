@@ -1392,6 +1392,7 @@ body.monthly .app{height:100vh;height:100dvh;min-height:0;overflow:hidden}
 .yhead{display:flex;align-items:center;gap:8px;margin-bottom:6px}
 .yhead i{width:28px;height:28px;border-radius:50%;background:var(--purple-soft);color:var(--purple-light);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:12px;flex:none}
 .yhead b{margin-left:auto;font-size:15px;white-space:nowrap}
+.yhead small{font-weight:700}
 .ybox{position:relative;height:150px}
 .ynav{flex:1;justify-content:space-between;font-size:17px}
 </style>
@@ -1630,7 +1631,7 @@ body.monthly .app{height:100vh;height:100dvh;min-height:0;overflow:hidden}
     <div class="revenue-card">
       <div class="rev-top">
         <div>
-          <small>Total Pendapatan</small>
+          <small>Total Pendapatan Harian</small>
           <strong id="tot">Rp 0</strong>
         </div>
         <span class="summary-pill" id="tots">0 Transaksi</span>
@@ -2509,7 +2510,7 @@ function home() {
         `<span class="bk-st">${badge}</span>` +
       `</button>`;
     }).reverse().join('')
-    : emptyState(IC.calPlus, 'Belum Ada Booking', 'Belum ada daftar booking hari ini.');
+    : emptyState(IC.calPlus, 'Belum Ada Booking', 'Belum ada pelanggan yang dijadwalkan.');
 }
 
 function konf() {
@@ -2603,7 +2604,7 @@ function hist() {
       `</button>`;
     }).join('');
   } else if (!allDay.length) {
-    $('#hl').innerHTML = emptyState(IC.wallet, 'Belum Ada Transaksi', 'Belum ada transaksi pada tanggal ini.');
+    $('#hl').innerHTML = emptyState(IC.wallet, 'Transaksi Kosong', 'Tidak ada transaksi yang tercatat pada tanggal ini.');
   } else {
     const isPay = txFilter === 'cash' || txFilter === 'tf';
     const label = txFilter === 'cash' ? 'Cash' : txFilter === 'tf' ? 'TF' : txFilter;
@@ -3078,7 +3079,7 @@ function bulan() {
 
   const num = v => Math.round(v).toLocaleString('id-ID');
   const money = v => rp(v).replace('Rp ', '');
-  const sum = { tot: 0, kom: 0, net: 0 };
+  const sum = { tot: 0, kom: 0, days: 0 };
   const tpNet = {};
   $('#mdays').innerHTML = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min']
     .map((n, i) => `<span class="${i === 6 ? 'sun' : ''}">${n}</span>`).join('');
@@ -3091,7 +3092,7 @@ function bulan() {
     // Dihitung per hari (biaya kamar bersifat harian), lalu dijumlahkan
     const r = list ? calcSummary(list, db.b) : null;
     if (r && !out) {
-      sum.tot += r.tot; sum.kom += r.kom; sum.net += r.net;
+      sum.tot += r.tot; sum.kom += r.kom; if (r.tot > 0) sum.days++;
       THERAPIST_LIST.forEach(t => { tpNet[t.name] = (tpNet[t.name] || 0) + r.byTp[t.name].net; });
     }
     const cls = [out ? 'out' : '', d === today ? 'today' : '', d === mPick ? 'pick' : ''].join(' ');
@@ -3102,7 +3103,7 @@ function bulan() {
   }
 
   const col = (label, v, c = '') => `<div><small>${esc(label)}</small><b class="${v < 0 ? 'neg-v' : c}">${money(v)}</b></div>`;
-  $('#msum').innerHTML = col('Total Pendapatan', sum.tot, 'cb') + col('Komisi Admin', sum.kom, 'ck') + col('Bersih Terapis', sum.net);
+  $('#msum').innerHTML = col('Total Pendapatan', sum.tot, 'cb') + col('Komisi Admin', sum.kom, 'ck') + `<div><small>Hari Kerja</small><b>${sum.days} Hari</b></div>`;
   $('#mtp').innerHTML = THERAPIST_LIST.map(t => col(t.name, tpNet[t.name] || 0)).join('');
   $('#mgrid').innerHTML = cells;
   $('#mlab').textContent = fdt(first, { month: 'short', year: 'numeric' });
@@ -3226,11 +3227,11 @@ function tahun() {
           if (se.data[i] === null) return;
           if (ySel[se.key] === i) delete ySel[se.key];
           else ySel[se.key] = i;
-          chart.draw();
+          chart.update('none');
         },
         plugins: { legend: { display: false }, tooltip: { enabled: false }, peakBadge: { key: se.key, color: se.color } },
         scales: {
-          x: { grid: { display: false }, ticks: { color: '#9691A8', font: { size: 9 }, maxRotation: 0, autoSkip: false } },
+          x: { grid: { display: false }, ticks: { color: '#9691A8', font: c => ({ size: 9, weight: c.index === ySel[se.key] ? 'bold' : 'normal' }), maxRotation: 0, autoSkip: false } },
           y: { beginAtZero: true, grid, ticks: { color: '#9691A8', font: { size: 9 }, maxTicksLimit: 5, callback: v => v ? (v / 1000).toLocaleString('id-ID') + 'M' : '0' } }
         }
       },
