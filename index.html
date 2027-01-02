@@ -1596,7 +1596,7 @@ body.monthly .app{height:100vh;height:100dvh;min-height:0;overflow:hidden}
   <section class="pg" id="p-bulan">
     <div class="mh">
       <button type="button" class="bk" id="mback" aria-label="Kembali"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <h2>Pendapatan</h2>
+      <h2>Rekapan</h2>
       <div class="mtabs" role="tablist">
         <button type="button" role="tab" data-tab="bulan">Bulanan</button>
         <button type="button" role="tab" data-tab="tahun">Tahunan</button>
@@ -3051,6 +3051,19 @@ $('#bk').onclick = () => {
 $('#dprev').onclick = () => { sel = addD(SD(), -1); hist(); };
 $('#dnext').onclick = () => { const n = addD(SD(), 1); sel = n >= TD() ? null : n; hist(); };
 // Swipe di Pendapatan: kiri = tanggal berikutnya, kanan = sebelumnya (tombol nonaktif di hari ini).
+// Swipe memakai tombol panah yang sama (batasnya ikut), lalu konten baru masuk searah geseran.
+function swipeNav(dx, button, targets) {
+  const btn = $(button);
+  if (btn.disabled) return;
+  btn.click();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  targets.forEach(t => {
+    const el = $(t);
+    if (el.animate) el.animate(
+      [{ transform: `translateX(${dx < 0 ? 48 : -48}px)`, opacity: .2 }, { transform: 'none', opacity: 1 }],
+      { duration: 220, easing: 'ease-out' });
+  });
+}
 let swipeStart = null;
 $('#p-hist').addEventListener('touchstart', e => {
   swipeStart = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
@@ -3061,7 +3074,7 @@ $('#p-hist').addEventListener('touchend', e => {
   const dy = e.changedTouches[0].clientY - swipeStart.y;
   swipeStart = null;
   if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-  $(dx < 0 ? '#dnext' : '#dprev').click();
+  swipeNav(dx, dx < 0 ? '#dnext' : '#dprev', ['#p-hist']);
 }, { passive: true });
 // ===== Pendapatan Bulanan =====
 let mMonth = '';   // 'YYYY-MM' yang ditampilkan
@@ -3306,7 +3319,10 @@ $('#p-bulan').addEventListener('touchend', e => {
   const dx = e.changedTouches[0].clientX - tabStart.x;
   const dy = e.changedTouches[0].clientY - tabStart.y;
   tabStart = null;
-  if (Math.abs(dx) >= 60 && Math.abs(dx) >= Math.abs(dy) * 1.5) setMonthTab(dx < 0 ? 'tahun' : 'bulan');
+  if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+  // Bulanan: geser = ganti bulan. Tahunan: geser kanan tetap kembali ke Bulanan.
+  if (mTab === 'bulan') swipeNav(dx, dx < 0 ? '#mprev' : '#mnext', ['#mpane']);
+  else if (dx > 0) setMonthTab('bulan');
 }, { passive: true });
 
 $('#bs').onclick = () => {
