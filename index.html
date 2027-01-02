@@ -2604,7 +2604,7 @@ function hist() {
       `</button>`;
     }).join('');
   } else if (!allDay.length) {
-    $('#hl').innerHTML = emptyState(IC.wallet, 'Transaksi Kosong', 'Tidak ada transaksi yang tercatat pada tanggal ini.');
+    $('#hl').innerHTML = emptyState(IC.wallet, 'Transaksi Kosong', 'Tidak ada transaksi yang tercatat pada tanggal ini');
   } else {
     const isPay = txFilter === 'cash' || txFilter === 'tf';
     const label = txFilter === 'cash' ? 'Cash' : txFilter === 'tf' ? 'TF' : txFilter;
