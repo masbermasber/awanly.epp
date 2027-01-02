@@ -3074,7 +3074,7 @@ $('#p-hist').addEventListener('touchend', e => {
   const dy = e.changedTouches[0].clientY - swipeStart.y;
   swipeStart = null;
   if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-  swipeNav(dx, dx < 0 ? '#dnext' : '#dprev', ['#p-hist']);
+  swipeNav(dx, dx < 0 ? '#dnext' : '#dprev', ['#hl']);
 }, { passive: true });
 // ===== Pendapatan Bulanan =====
 let mMonth = '';   // 'YYYY-MM' yang ditampilkan
@@ -3321,7 +3321,7 @@ $('#p-bulan').addEventListener('touchend', e => {
   tabStart = null;
   if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
   // Bulanan: geser = ganti bulan. Tahunan: geser kanan tetap kembali ke Bulanan.
-  if (mTab === 'bulan') swipeNav(dx, dx < 0 ? '#mprev' : '#mnext', ['#mpane']);
+  if (mTab === 'bulan') swipeNav(dx, dx < 0 ? '#mnext' : '#mprev', ['#mgrid']);
   else if (dx > 0) setMonthTab('bulan');
 }, { passive: true });
 
